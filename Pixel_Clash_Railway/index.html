@@ -838,6 +838,10 @@ input{touch-action:manipulation;-webkit-user-select:text;user-select:text}
 .online-bottom .primary{min-width:0;padding-left:12px;padding-right:12px;font-size:clamp(8px,1vw,13px)}
 #onlineLobbyEmote{background:linear-gradient(180deg,#e3a9ff,#8840d0)!important;box-shadow:0 8px 0 #57208f,0 0 24px #b86cff88!important;color:#fff;text-shadow:2px 2px #4b1779}
 #onlineLobbyEmote:disabled{filter:grayscale(1);opacity:.48;box-shadow:0 4px 0 #444!important}
+.lobby-play-btn{display:none!important;width:100%;margin:14px 0 8px!important;background:linear-gradient(180deg,#fff87b,#ffca35 58%,#ff9d1d)!important;color:#302000!important;box-shadow:0 8px 0 #9d4615,0 0 28px #ffe46099!important;animation:playGlow 1.25s ease-in-out infinite!important}
+.lobby-play-btn.lobby-play-visible{display:block!important}
+.lobby-play-btn:disabled{display:none!important}
+#onlineReady[hidden]{display:none!important}
 .party-lobby-emote{position:absolute;left:50%;top:4px;width:96px;height:84px;z-index:30;pointer-events:none;transform:translate(-50%,-100%);animation:lobbyEmotePop 2.5s cubic-bezier(.18,1.28,.25,1) forwards}
 .party-lobby-emote .comic-bubble{width:100%;height:76px;padding:6px;border-width:4px;box-shadow:0 7px 0 #759cc8,0 14px 28px #0008}
 @keyframes lobbyEmotePop{0%{opacity:0;transform:translate(-50%,-65%) scale(.2) rotate(-9deg)}15%{opacity:1;transform:translate(-50%,-110%) scale(1.15) rotate(3deg)}28%{transform:translate(-50%,-104%) scale(.96)}78%{opacity:1;transform:translate(-50%,-112%) scale(1)}100%{opacity:0;transform:translate(-50%,-142%) scale(.75)}}
@@ -1219,6 +1223,7 @@ input{touch-action:manipulation;-webkit-user-select:text;user-select:text}
         <div id="createBox">
           <button id="createRoom" class="primary online-action">CREAR SALA</button>
 <button id="onlineLobbyEmote" class="primary" disabled>☺ EMOTE</button>
+<button id="onlineStart" class="primary online-btn lobby-play-btn" disabled>JUGAR</button>
           <div class="online-note">Se generará un código como <b>BJKQ</b>. Compártelo con tu amigo.</div>
         </div>
         <div id="joinBox" class="hidden-online">
@@ -1240,7 +1245,7 @@ input{touch-action:manipulation;-webkit-user-select:text;user-select:text}
             <div class="party-slot reserve empty" id="partySlot6" data-party-slot="5"><div class="party-ready" id="partyReady6">VACÍO</div><div class="party-avatar"><canvas id="partyFighter6" width="128" height="128"></canvas></div><div class="online-pick-label">PERSONAJE</div><div class="online-fighter-name" id="partyFighterName6">---</div><div class="party-name" id="partyName6">ESPERANDO...</div><div class="party-role">INVITADO 5</div><div class="party-platform"></div></div>
           </div>
         </div>
-        <div class="online-bottom"><button id="onlineReady" class="primary" disabled>ESTOY LISTO</button><button id="onlineStart" class="primary online-btn" disabled>INICIAR PARTIDA</button></div>
+        <div class="online-bottom"><button id="onlineReady" class="primary" disabled hidden>ESTOY LISTO</button></div>
       </main>
     </div>
   </div>
@@ -2474,7 +2479,7 @@ function renderPartySlot(index,member){
  slot.classList.toggle('empty',!member);slot.classList.toggle('is-local',!!member&&member.id===onlineLocalMemberId);
  slot.classList.toggle('host',index===0);slot.classList.toggle('guest',index===1);slot.classList.toggle('reserve',index>=2);
  if(!member){nameEl.textContent=index===0?'HOST':'ESPERANDO...';readyEl.textContent=index===0?'ESPERA':'VACÍO';readyEl.classList.remove('yes');fighterNameEl.textContent=index===0?'STEVE':'---';if(canvasEl){const c=canvasEl.getContext('2d');c.clearRect(0,0,canvasEl.width,canvasEl.height)}return}
- nameEl.textContent=member.name;readyEl.textContent=member.ready?'LISTO':'NO LISTO';readyEl.classList.toggle('yes',member.ready);
+ nameEl.textContent=member.name;readyEl.textContent='CONECTADO';readyEl.classList.add('yes');
  const fi=safeFighterIndex(member.fighter,index?1:0);fighterNameEl.textContent=fighters[fi].name;drawPortraitCanvas(canvasEl,fighters[fi].id);
  if(wasEmpty){slot.classList.remove('member-enter');void slot.offsetWidth;slot.classList.add('member-enter')}
 }
@@ -2507,10 +2512,11 @@ function updateOnlineLobby(){
  onlineRemoteName=firstGuest&&firstGuest.id!==onlineLocalMemberId?firstGuest.name:(host&&host.id!==onlineLocalMemberId?host.name:'');
  onlineRemoteReady=!!(firstGuest&&firstGuest.id!==onlineLocalMemberId?firstGuest.ready:(host&&host.id!==onlineLocalMemberId?host.ready:false));
  onlineRemoteFighter=firstGuest&&firstGuest.id!==onlineLocalMemberId?firstGuest.fighter:(host&&host.id!==onlineLocalMemberId?host.fighter:1);
- onlineReady.textContent=onlineLocalReady?'CANCELAR LISTO':'ESTOY LISTO';
+ onlineReady.textContent='CONECTADO';
  const lobbyEmoteBtn=document.getElementById('onlineLobbyEmote');if(lobbyEmoteBtn)lobbyEmoteBtn.disabled=!(onlineConn?.open&&onlineRoom);
- const allReady=members.length>=2&&members.every(m=>m.ready);
- onlineStart.disabled=!(onlineRole==='host'&&onlineConn?.open&&allReady);
+ const canStart=onlineRole==='host'&&onlineConn?.open&&members.length>=2;
+ onlineStart.disabled=!canStart;
+ onlineStart.classList.toggle('lobby-play-visible',canStart);
  drawOnlineFighters();
 }
 function sendOnline(data){if(onlineConn?.open&&onlineSocket?.connected&&onlineRoom)onlineSocket.emit('relay',{room:onlineRoom,data})}
@@ -2634,7 +2640,7 @@ hostNextFighter.addEventListener('click',()=>{if(onlineRole==='host')chooseOnlin
 guestPrevFighter.addEventListener('click',()=>{if(onlineRole==='guest')chooseOnlineFighter(-1)});
 guestNextFighter.addEventListener('click',()=>{if(onlineRole==='guest')chooseOnlineFighter(1)});
 drawOnlineFighters();
-onlineReady.addEventListener('click',()=>{onlineLocalReady=!onlineLocalReady;broadcastOnlineLobby('lobby');updateOnlineLobby()});
+onlineReady.addEventListener('click',()=>{});
 onlineStart.addEventListener('click',()=>{if(onlineStart.disabled)return;const members=orderedOnlineMembers(),guest=members.find(m=>m.role!=='host');const hostFighter=safeFighterIndex(onlineLocalFighter),guestFighter=safeFighterIndex(guest?.fighter,1);onlineMatchActive=true;onlineLocalPlayer=1;onlineHostName=cleanName(onlineName.value);onlineGuestName=guest?.name||onlineRemoteName;sendOnline({type:'start',hostFighter,guestFighter,players:members.map(m=>({id:m.id,name:m.name,fighter:m.fighter,ready:m.ready}))});selected=[hostFighter,guestFighter];selectedSkinIndex=[0,0];onlineLobby.classList.add('hidden');modeSelect.classList.remove('hidden');setOnlineSelectionLock()});
 
 let keys={},just={},state='menu',paused=false,last=0,p1,p2,particles=[],projectiles=[],effects=[],slimeBabies=[],amongVents=[],shake=0,hitstop=0,count=0;
