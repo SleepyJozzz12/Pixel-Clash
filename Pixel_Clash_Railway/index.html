@@ -1663,6 +1663,14 @@ button,.primary,.fighter-card,.mode-card,.map-card,.skin-arrow,.pc-back-arrow,.o
         <span class="mode-copy"><b>RANKED</b><small>SUBE DE RANGO Y DEMUESTRA TU NIVEL</small></span>
         <span class="mode-count special-tag">SOON</span>
       </button>
+      <button id="rankedOpenLeaderboard" class="primary ranked-top-home-card" type="button">
+        <span class="ranked-top-home-icon" aria-hidden="true"><i>1</i></span>
+        <span class="mode-copy">
+          <b>¿QUIÉNES SON LOS TOP?</b>
+          <small>CLASIFICACIÓN · PRESTIGIO · PERFILES</small>
+        </span>
+        <span class="ranked-top-home-arrow">›</span>
+      </button>
     </div>
 
     <div class="smash-control-strip">
@@ -1683,6 +1691,119 @@ button,.primary,.fighter-card,.mode-card,.map-card,.skin-arrow,.pc-back-arrow,.o
     </div>
     <div class="mobile-help">📱 COMPATIBLE CON TELÉFONO Y IPAD · JUEGA EN HORIZONTAL</div>
     <button id="newsButton" type="button" aria-label="Noticias del juego\n• Mejorada la tactilidad en teléfonos y iPad.\n• Corregidos múltiples bugs de controles móviles." title="Noticias del juego\n• Mejorada la tactilidad en teléfonos y iPad.\n• Corregidos múltiples bugs de controles móviles.">📰</button>
+    <button id="profileButton" type="button" aria-label="Abrir perfil">
+      <span class="profile-button-avatar">P1</span>
+      <span id="profileButtonName">PERFIL</span>
+    </button>
+  </div>
+</section>
+
+<section id="profileMenu" class="screen hidden" aria-label="Perfil del jugador">
+  <div class="panel profile-panel">
+    <button id="profileBack" class="pc-back-arrow" type="button" aria-label="Regresar">←</button>
+
+    <div class="profile-title-row">
+      <div>
+        <div class="profile-kicker">PIXEL CLASH PLAYER CARD</div>
+        <h2>PERFIL</h2>
+      </div>
+      <div id="profileSaveState" class="profile-save-state">GUARDADO</div>
+    </div>
+
+    <div class="profile-layout">
+      <aside class="profile-identity-card">
+        <div class="profile-portrait-shell">
+          <canvas id="profileFavoriteCanvas" width="220" height="220"></canvas>
+          <span class="profile-level-tag">P1</span>
+        </div>
+
+        <div class="profile-name-showcase">
+          <span>TARJETA DE JUGADOR</span>
+          <strong id="profileNamePreview">JUGADOR</strong>
+          <i>PERSONALIZA TU FIRMA</i>
+        </div>
+
+        <label class="profile-field">
+          <span>USUARIO</span>
+          <input id="profileUsername" type="text" maxlength="18" autocomplete="off" spellcheck="false" placeholder="JUGADOR">
+        </label>
+
+        <div class="profile-name-customization">
+          <label class="profile-field">
+            <span>ESTILO DEL NOMBRE</span>
+            <select id="profileNameFont"></select>
+          </label>
+          <label class="profile-field profile-color-field">
+            <span>COLOR</span>
+            <input id="profileNameColor" type="color" value="#63d9ff" aria-label="Color del nombre">
+          </label>
+        </div>
+        <div id="profileColorPresets" class="profile-color-presets" aria-label="Colores rápidos"></div>
+
+        <label class="profile-field">
+          <span>PERSONAJE FAVORITO</span>
+          <select id="profileFavorite"></select>
+        </label>
+
+        <div id="profileFavoriteRole" class="profile-favorite-role">ELIGE TU LUCHADOR PRINCIPAL</div>
+      </aside>
+
+      <main class="profile-main">
+        <div class="profile-stats">
+          <article class="profile-stat-card">
+            <small>PARTIDAS GANADAS</small>
+            <strong id="profileWins">0</strong>
+            <span>VICTORIAS DEL PERFIL</span>
+          </article>
+          <article id="profileRankCard" class="profile-stat-card profile-rank-stat">
+            <small>RANKED ACTUAL</small>
+            <strong id="profileRank">N/A</strong>
+            <span id="profileRankPoints">SIN PARTIDAS RANKED</span>
+          </article>
+        </div>
+
+        <section class="profile-inventory-section">
+          <div class="profile-section-head">
+            <div>
+              <small>COLECCIÓN GUARDADA</small>
+              <h3>INVENTARIO</h3>
+            </div>
+            <span id="profileInventoryTotal">0 OBJETOS</span>
+          </div>
+          <div id="profileInventoryGrid" class="profile-inventory-grid"></div>
+        </section>
+
+        <section class="profile-friends-section">
+          <div class="profile-section-head profile-friends-head">
+            <div>
+              <small>COMUNIDAD PIXEL CLASH</small>
+              <h3>LISTA DE AMIGOS</h3>
+            </div>
+            <span id="profileFriendsTotal">0 AMIGOS</span>
+          </div>
+
+          <div class="profile-player-code-card">
+            <div>
+              <small>TU CÓDIGO EXCLUSIVO</small>
+              <strong id="profilePlayerCode">A00000</strong>
+              <span>COMPÁRTELO PARA QUE TE AGREGUEN</span>
+            </div>
+            <button id="profileCopyCode" type="button">COPIAR</button>
+          </div>
+
+          <div class="profile-add-friend">
+            <label for="profileFriendCode">AÑADIR MEDIANTE CÓDIGO</label>
+            <div class="profile-add-friend-row">
+              <input id="profileFriendCode" type="text" maxlength="7" autocomplete="off" spellcheck="false" placeholder="A00001">
+              <button id="profileAddFriend" type="button">+ AÑADIR</button>
+            </div>
+            <div id="profileFriendMessage" class="profile-friend-message" aria-live="polite"></div>
+          </div>
+
+          <div id="profileFriendsList" class="profile-friends-list"></div>
+        </section>
+      </main>
+    </div>
   </div>
 </section>
 
@@ -4400,7 +4521,9 @@ function updateTrainingBot(dt){
  bot._aiLastX=Number.isFinite(bot._aiLastX)?bot._aiLastX:bot.x;
  if(Math.abs(bot.x-bot._aiLastX)>18){bot._aiStuck=0;bot._aiLastX=bot.x;}
 
- const cfg=window.rankedMatchActive?(()=>{const lv=Math.max(0,Math.min(8,Number(window.rankedBotSkill)||0));return{think:.075-lv*.0058,attack:.80+lv*.019,special:.27+lv*.031,dodge:.34+lv*.037,accuracy:.91+lv*.009,recover:.90+lv*.012}})():trainingDifficulty==='easy'
+ const cfg=window.rankedMatchActive?(()=>{const lv=Math.max(0,Math.min(9,Number(window.rankedBotSkill)||0));return lv>=9
+  ?{think:.011,attack:.998,special:.82,dodge:.97,accuracy:1,recover:1.2}
+  :{think:.075-lv*.0058,attack:.80+lv*.019,special:.27+lv*.031,dodge:.34+lv*.037,accuracy:.91+lv*.009,recover:.90+lv*.012}})():trainingDifficulty==='easy'
   ?{think:.19,attack:.52,special:.16,dodge:.10,accuracy:.72,recover:.78}
   :trainingDifficulty==='hard'
   ?{think:.038,attack:.92,special:.42,dodge:.52,accuracy:.99,recover:1}
@@ -4435,6 +4558,53 @@ function updateTrainingBot(dt){
    const targetOffStage=!trainingPlatformUnder(target,list)&&(target.y>H*.5||target.x<42||target.x>W-42);
    const targetLanding=(target.vy||0)>3.2&&dy>25&&adx<135;
    const punishWindow=(target.stun||0)>0||(target.attackTime||0)>.12;
+   const galacticDivine=(Number(window.rankedBotSkill)||0)>=9;
+
+   // GALÁCTICO DIVINO: reacción casi perfecta, lectura de movimiento y presión constante.
+   if(galacticDivine){
+     const targetJumping=(target.vy||0)<-2.5;
+     const targetWhiff=(target.attackTime||0)>.08&&adx<170;
+     const hardDanger=(targetAttacking&&adx<155)||projectileDanger;
+
+     if(hardDanger){
+       trainingBotTap(dangerEdge?toward:away);
+       trainingBotTap('o');
+       if(bot.ground&&targetJumping)trainingBotTap('ArrowUp');
+       trainingBotAction=.025;
+       return;
+     }
+     if(targetOffStage&&current){
+       trainingBotTap(predictedToward);
+       if(adx<155){
+         if(target.y>bot.y+25)trainingBotTap('ArrowDown');
+         trainingBotTap(Math.abs(dy)>70?'l':'k');
+       }else if(profile.ranged)trainingBotTap('l');
+       if(dangerEdge)trainingBotTap(current&&bot.x<current.cx?'ArrowRight':'ArrowLeft');
+       trainingBotAction=.028;
+       return;
+     }
+     if(targetLanding||punishWindow||targetWhiff){
+       trainingBotTap(predictedToward);
+       if(targetLanding&&dy>40)trainingBotTap('ArrowUp');
+       trainingBotTap(adx<88?'k':'l');
+       if(adx<72)trainingBotTap('k');
+       trainingBotAction=.022;
+       return;
+     }
+     if(adx<98){
+       trainingBotTap(toward);
+       trainingBotTap(Math.random()<.72?'k':'l');
+       if(bot.ground&&targetJumping)trainingBotTap('ArrowUp');
+       trainingBotAction=.024;
+       return;
+     }
+     if(profile.ranged&&adx<225){
+       trainingBotTap(predictedToward);
+       trainingBotTap('l');
+       trainingBotAction=.026;
+       return;
+     }
+   }
 
    // Edgeguard prudente: bloquea el regreso sin lanzarse al vacío.
    if(targetOffStage&&current&&!dangerEdge){
@@ -14147,31 +14317,274 @@ pcLoadReplays();
 @media(max-width:850px){.rank-roster{grid-template-columns:repeat(4,1fr)}}@media(max-width:560px){.rank-roster{grid-template-columns:repeat(3,1fr)}.rank-head{align-items:flex-start}.rank-fighter{min-height:104px}.rank-fighter canvas{width:58px;height:58px}.rank-bottom{display:block;text-align:center}.rank-lock{margin:12px auto 0!important}.rank-search-card,.roulette-card{padding:24px 16px}.rank-search-emblem{width:90px;height:90px}.roulette-item{flex-basis:155px;font-size:8px}.roulette-window{height:80px}}
 </style>
 
-<div id="rankedSearch" class="hidden"><div class="rank-search-card"><div class="rank-search-emblem"><img id="rankedSearchLogo" alt=""></div><div class="rank-search-title">BUSCANDO RIVAL<span class="rank-search-dots"></span></div><div class="rank-search-bar"><div class="rank-search-fill"></div></div><div class="rank-tip-box"><span class="rank-tip-label">¿SABÍAS QUE?</span><span id="rankedTip">Mientras más daño acumulas, más lejos pueden lanzarte.</span></div><button id="rankedCancelSearch" class="primary rank-cancel" type="button">CANCELAR</button></div></div>
-<section id="rankedSelect" class="screen hidden"><button id="rankedBack" class="pc-back-arrow" type="button" aria-label="Regresar">←</button><div class="ranked-panel"><div class="rank-head"><div><div class="rank-title">RANKED</div><div class="rank-sub">Elige tu luchador antes de que termine el tiempo.</div></div><div class="rank-timer"><small>TIEMPO</small><span id="rankedTimer">10</span></div></div><div id="rankedRoster" class="rank-roster"></div><div class="rank-bottom"><div id="rankChoiceText">NINGÚN LUCHADOR ELEGIDO</div><button id="rankLockBtn" class="primary rank-lock" disabled>CONFIRMAR</button></div></div></section>
+<div id="rankedSearch" class="hidden"><div class="rank-search-card"><div class="rank-search-emblem"><img id="rankedSearchLogo" alt=""></div><div class="rank-search-title">BUSCANDO RIVAL<span class="rank-search-dots"></span></div><div class="rank-search-bar"><div class="rank-search-fill"></div></div><div class="rank-tip-box"><span class="rank-tip-label">¿SABÍAS QUE?</span><span id="rankedTip">Mientras más daño acumulas, más lejos pueden lanzarte.</span></div>
+<button id="rankedCancelSearch" class="primary rank-cancel" type="button">CANCELAR</button></div></div>
+<section id="rankedSelect" class="screen hidden"><button id="rankedBack" class="pc-back-arrow" type="button" aria-label="Regresar">←</button><div class="ranked-panel"><div class="rank-head"><div><div class="rank-title">RANKED</div><div class="rank-sub">Elige tu luchador antes de que termine el tiempo.</div></div><div class="rank-timer"><small>TIEMPO</small><span id="rankedTimer">10</span></div></div><div id="rankedChosenMap" class="ranked-map-card"><div id="rankedChosenMapPreview" class="ranked-map-preview"></div><div class="ranked-map-copy"><small>MAPA DE LA PARTIDA</small><strong id="rankedChosenMapName">ELIGIENDO...</strong><span id="rankedChosenMapMode">MODO POR DEFINIR</span></div><div class="ranked-map-status">LISTO</div></div><div class="rank-roster-label"><span>SELECCIONA TU LUCHADOR</span><i>DESLIZA PARA VER MÁS</i></div><div id="rankedRoster" class="rank-roster"></div><div class="rank-bottom"><div id="rankChoiceText">NINGÚN LUCHADOR ELEGIDO</div><button id="rankLockBtn" class="primary rank-lock" disabled>CONFIRMAR</button></div></div></section>
 <div id="rankedMatchFound" class="hidden"><div class="match-found-card"><div class="match-found-kicker">RIVAL ENCONTRADO</div><div class="match-found-vs">RANKED</div><div class="match-found-users"><span>JUGADOR 1</span><i>VS</i><span id="rankedBotUser">RIVAL</span></div><div id="rankedMatchDetail" class="match-found-detail">Preparando selección...</div></div></div>
 <div id="rankedModeRoulette" class="hidden"><div class="roulette-card"><div class="roulette-title">ELIGIENDO MODO</div><div class="roulette-window"><div class="roulette-pointer"></div><div id="rankedRouletteStrip" class="roulette-strip"></div></div><div id="rankedRouletteResult" class="roulette-result">...</div></div></div>
 <div id="rankedOpponentTag" class="hidden"></div>
 
+
+<style id="ranked-selection-scroll-map-style">
+#rankedSelect{
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  place-items:start center!important;
+  align-content:start!important;
+  padding:20px 16px 34px!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#4e8fd7 #d7ebff;
+}
+#rankedSelect::-webkit-scrollbar{width:12px}
+#rankedSelect::-webkit-scrollbar-track{background:#d7ebff;border-left:2px solid #fff}
+#rankedSelect::-webkit-scrollbar-thumb{background:linear-gradient(#69bfff,#3269bd);border:2px solid #d7ebff;border-radius:99px}
+#rankedSelect .ranked-panel{
+  width:min(1180px,95vw)!important;
+  max-height:none!important;
+  min-height:calc(100vh - 48px);
+  overflow:visible!important;
+  margin:0 auto;
+  padding:20px 22px 24px!important;
+  border-radius:26px!important;
+  background:
+    radial-gradient(circle at 85% 5%,rgba(112,210,255,.22),transparent 28%),
+    linear-gradient(155deg,rgba(18,69,139,.98),rgba(6,29,72,.985) 70%,rgba(9,45,101,.98))!important;
+  box-shadow:0 24px 0 #163a70,0 31px 0 #071a39,0 42px 75px #001b4b88,0 0 0 4px #79baf277,inset 0 2px 0 #ffffff3b!important;
+}
+#rankedSelect .ranked-panel::before{
+  inset:9px!important;
+  border:2px solid rgba(184,228,255,.22)!important;
+  border-radius:18px!important;
+}
+#rankedSelect .rank-head{
+  position:sticky;
+  top:0;
+  z-index:12;
+  margin-bottom:14px!important;
+  border-radius:14px!important;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.11),transparent 28%),
+    linear-gradient(90deg,#347fd6,#174d9f 58%,#2f75ca)!important;
+  box-shadow:0 7px 0 #0b3474,0 12px 24px #00194777,inset 0 1px 0 #ffffff66!important;
+  backdrop-filter:blur(8px);
+}
+.ranked-map-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:190px minmax(0,1fr) auto;
+  align-items:center;
+  gap:16px;
+  min-height:112px;
+  margin:0 5px 16px;
+  padding:12px;
+  border:3px solid #dff3ff;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 75% 20%,rgba(116,216,255,.18),transparent 35%),
+    linear-gradient(145deg,rgba(23,91,166,.92),rgba(6,25,62,.96));
+  box-shadow:0 8px 0 #082b61,0 14px 26px #00163c88,inset 0 1px 0 #ffffff4a;
+  overflow:hidden;
+}
+.ranked-map-card::before{
+  content:'';
+  position:absolute;
+  inset:-80%;
+  background:conic-gradient(transparent,#ffffff21,transparent 20%,#66dfff22,transparent 48%);
+  animation:rankedMapAura 8s linear infinite;
+  pointer-events:none;
+}
+.ranked-map-preview{
+  position:relative;
+  z-index:1;
+  height:88px;
+  border:3px solid #fff;
+  border-radius:12px;
+  background:linear-gradient(#8fcfff,#5e9de0,#4d8a46);
+  background-position:center;
+  background-size:cover;
+  box-shadow:0 5px 0 #173f72,0 0 18px #6ac9ff66,inset 0 0 22px #0003;
+  overflow:hidden;
+}
+.ranked-map-preview::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.28) 46%,transparent 67%);
+  transform:translateX(-120%);
+  animation:rankedMapSheen 4.3s ease-in-out infinite;
+}
+.ranked-map-copy{position:relative;z-index:1;min-width:0}
+.ranked-map-copy small{
+  display:block;
+  margin-bottom:9px;
+  color:#a9ddff;
+  font:7px 'Press Start 2P';
+  letter-spacing:1px
+}
+.ranked-map-copy strong{
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#fff;
+  font:clamp(13px,2vw,21px) 'Press Start 2P';
+  text-shadow:0 3px 0 #12396f,0 0 14px #73cfff;
+}
+.ranked-map-copy span{
+  display:block;
+  margin-top:9px;
+  color:#ffe66b;
+  font:8px 'Press Start 2P';
+  text-shadow:0 2px 0 #7a4c13;
+}
+.ranked-map-status{
+  position:relative;
+  z-index:1;
+  padding:10px 12px;
+  border:2px solid #fff;
+  border-radius:999px;
+  background:linear-gradient(#70ff9d,#21b860);
+  color:#072917;
+  font:7px 'Press Start 2P';
+  box-shadow:0 4px 0 #0b6e38,0 0 18px #5cff9480;
+  animation:rankedReadyPulse 1.5s ease-in-out infinite alternate;
+}
+.rank-roster-label{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 5px 10px;
+  padding:10px 12px;
+  border-left:5px solid #ffe45d;
+  border-radius:8px;
+  background:linear-gradient(90deg,rgba(255,255,255,.13),transparent);
+}
+.rank-roster-label span{color:#fff;font:9px 'Press Start 2P';text-shadow:0 2px 0 #163f78}
+.rank-roster-label i{color:#a8d9ff;font:7px 'Press Start 2P';font-style:normal}
+#rankedSelect .rank-roster{
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:11px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:7px!important;
+}
+#rankedSelect .rank-fighter{
+  min-height:126px!important;
+  border-radius:14px!important;
+  background:
+    radial-gradient(circle at 50% 0,rgba(97,190,255,.24),transparent 42%),
+    linear-gradient(160deg,rgba(61,137,222,.58),rgba(5,28,68,.97) 75%)!important;
+  box-shadow:0 7px 0 #082a5e,0 12px 18px #00163866,inset 0 1px 0 #ffffff35!important;
+}
+#rankedSelect .rank-fighter::before{
+  content:'';
+  position:absolute;
+  inset:4px;
+  border:1px solid rgba(188,229,255,.24);
+  border-radius:9px;
+  pointer-events:none;
+}
+#rankedSelect .rank-fighter:hover{
+  transform:translateY(-5px) scale(1.035)!important;
+  box-shadow:0 11px 0 #082a5e,0 18px 30px #00163899,0 0 22px #7bd2ff99,inset 0 1px 0 #fff8!important;
+}
+#rankedSelect .rank-fighter.chosen{
+  border-color:#fff9a8!important;
+  box-shadow:0 8px 0 #9c6515,0 0 0 4px #ffd84a,0 0 0 7px #fff,0 0 32px #ffe45dc9!important;
+}
+#rankedSelect .rank-bottom{
+  position:sticky;
+  bottom:0;
+  z-index:12;
+  margin:17px 5px 0!important;
+  padding:13px 15px!important;
+  border:3px solid #c6e8ff!important;
+  background:linear-gradient(90deg,rgba(27,84,157,.96),rgba(7,31,73,.97),rgba(27,84,157,.96))!important;
+  box-shadow:0 -8px 24px #00163b66,0 7px 0 #062653,inset 0 1px 0 #ffffff48!important;
+  backdrop-filter:blur(8px);
+}
+#rankChoiceText{color:#fff!important;text-shadow:0 2px 0 #103c79}
+#rankedSelect .rank-lock{box-shadow:0 7px 0 #9c5314,0 0 22px #ffd84a88!important}
+#rankedSelect .rank-lock:disabled{filter:grayscale(.7);opacity:.55;box-shadow:0 5px 0 #445!important}
+#rankedSelect.ranked-galactic-divine .ranked-map-card{
+  border-color:#fff5a0;
+  background:
+    radial-gradient(circle at 15% 20%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 80% 25%,#67f3ff 0 2px,transparent 3px),
+    conic-gradient(from 210deg,#0b0d3d,#53148e,#0873a9,#9f7627,#7c1aaa,#0b0d3d);
+  background-size:95px 95px,130px 130px,100% 100%;
+  box-shadow:0 8px 0 #1c0836,0 0 0 3px #74efff,0 0 35px #8e4dff99!important
+}
+@media(max-width:900px){
+  #rankedSelect .rank-roster{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .ranked-map-card{grid-template-columns:150px minmax(0,1fr) auto}
+}
+@media(max-width:620px){
+  #rankedSelect{padding:10px 8px 24px!important}
+  #rankedSelect .ranked-panel{width:97vw!important;padding:13px 11px 18px!important}
+  #rankedSelect .rank-head{position:relative;top:auto}
+  .ranked-map-card{grid-template-columns:108px minmax(0,1fr);gap:10px}
+  .ranked-map-preview{height:78px}
+  .ranked-map-status{display:none}
+  .rank-roster-label i{display:none}
+  #rankedSelect .rank-roster{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  #rankedSelect .rank-bottom{position:sticky;bottom:5px;display:block!important;text-align:center}
+}
+@keyframes rankedMapAura{to{transform:rotate(360deg)}}
+@keyframes rankedMapSheen{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes rankedReadyPulse{to{transform:scale(1.06);filter:brightness(1.15)}}
+</style>
+
 <script id="ranked-playable-script">
 (()=>{
  const usernames=['SleepyJoezzz','NoriMaster67','PixelWolf','DKMain_44','KirboFan','ShadowFox82','ClashKnight','RetroNova','SansEnjoyer','SteveMain','LavaRunner','BlueCloud','NoScopePepino','BoxerGT','HogRiderXD','AaronNalgon','EpicSimi','ROB_Unit7','ShrekSwamp','NovaKid'];
+ const galacticUsernames=['DIVINE_VOID','AstralEmperor','GalaxyGod_777','CelestialFrame','NovaDeity','COSMIC_ZERO'];
  const tips=['Entre más porcentaje de daño tenga un luchador, más lejos saldrá disparado.','Guarda tu salto cuando estés fuera del escenario: puede salvarte de un KO.','Los ataques fuertes son poderosos, pero también dejan más tiempo para castigarte.','Cambiar entre ataques básicos y especiales hace que seas menos predecible.','En Hardcore solo tienes una vida. Cada error puede decidir la partida.','En Rey de la Colina debes controlar la zona, no solamente perseguir al rival.','Esquivar justo antes de un golpe puede dejar al rival completamente expuesto.','Algunos personajes son mejores a distancia y otros dominan el combate cercano.'];
  const ranked=document.getElementById('rankedSelect'),search=document.getElementById('rankedSearch'),rosterEl=document.getElementById('rankedRoster'),timerEl=document.getElementById('rankedTimer'),lockBtn=document.getElementById('rankLockBtn'),choiceText=document.getElementById('rankChoiceText');
  const found=document.getElementById('rankedMatchFound'),botUserEl=document.getElementById('rankedBotUser'),detailEl=document.getElementById('rankedMatchDetail'),tag=document.getElementById('rankedOpponentTag'),tipEl=document.getElementById('rankedTip');
  const roulette=document.getElementById('rankedModeRoulette'),strip=document.getElementById('rankedRouletteStrip'),rouletteResult=document.getElementById('rankedRouletteResult');
- let pick=null,seconds=10,tick=null,tipTick=null,flowTimers=[],locked=false,opponent='';
+ const rankedMapPreview=document.getElementById('rankedChosenMapPreview'),rankedMapName=document.getElementById('rankedChosenMapName'),rankedMapMode=document.getElementById('rankedChosenMapMode');
+ let pick=null,seconds=10,tick=null,tipTick=null,flowTimers=[],locked=false,opponent='',pendingRankMode='classic',pendingRankMap=0;
  window.rankedMatchActive=false;window.rankedOpponentUser='';
  function later(fn,ms){const id=setTimeout(fn,ms);flowTimers.push(id);return id} function clearFlow(){flowTimers.forEach(clearTimeout);flowTimers=[];clearInterval(tick);clearInterval(tipTick)}
  function buildRankRoster(){if(rosterEl.children.length)return;fighters.forEach((f,i)=>{const b=document.createElement('button');b.className='rank-fighter';b.type='button';b.dataset.i=i;b.innerHTML='<canvas width="96" height="96"></canvas><b></b>';b.querySelector('b').textContent=f.name;drawSelectionPortraitCanvas(b.querySelector('canvas'),f.id);b.addEventListener('click',()=>choose(i));rosterEl.appendChild(b)})}
+ function updateRankedMapCard(){
+  const modeLabels={classic:'CLÁSICO',hardcore:'HARDCORE',koth:'REY DE LA COLINA'};
+  const map=maps[pendingRankMap]||maps[0];
+  if(rankedMapName)rankedMapName.textContent=map?.name||'ESCENARIO';
+  if(rankedMapMode)rankedMapMode.textContent='MODO: '+(modeLabels[pendingRankMode]||'CLÁSICO');
+  if(rankedMapPreview){
+   rankedMapPreview.replaceChildren();
+   rankedMapPreview.style.backgroundImage='';
+   if(map?.preview){
+    rankedMapPreview.style.backgroundImage=`linear-gradient(#07132918,#07132955),url('${map.preview}')`;
+    rankedMapPreview.style.backgroundSize='cover';
+    rankedMapPreview.style.backgroundPosition='center';
+   }else{
+    const theme=map?.theme||['#8fcfff','#5e9de0','#4d8a46'];
+    rankedMapPreview.style.background=`linear-gradient(${theme[0]},${theme[1]},${theme[2]})`;
+    rankedMapPreview.innerHTML='<i style="position:absolute;left:10%;right:10%;bottom:15px;height:13px;border-radius:4px;background:#4e6078;border-top:4px solid #80df75"></i><i style="position:absolute;left:15%;top:43%;width:25%;height:9px;border-radius:4px;background:#65758b;border-top:3px solid #91e887"></i><i style="position:absolute;right:15%;top:43%;width:25%;height:9px;border-radius:4px;background:#65758b;border-top:3px solid #91e887"></i>';
+   }
+  }
+ }
+ function chooseRankedArena(){
+  pendingRankMode=weightedMode();
+  pendingRankMap=compatibleRandomMap(pendingRankMode);
+  updateRankedMapCard();
+ }
  function choose(i){if(locked)return;pick=i;[...rosterEl.children].forEach((c,n)=>c.classList.toggle('chosen',n===i));choiceText.textContent='ELEGIDO: '+fighters[i].name.toUpperCase();lockBtn.disabled=false}
  function weightedMode(){const r=Math.random()*110;return r<80?'classic':r<100?'hardcore':'koth'}
  function compatibleRandomMap(mode){if(mode==='koth'){const i=maps.findIndex(m=>m.id==='crown');return i>=0?i:0}const pool=maps.map((m,i)=>({m,i})).filter(x=>!x.m.soccer).map(x=>x.i);return pool[Math.floor(Math.random()*pool.length)]??0}
  function hideFlowScreens(){search.classList.add('hidden');ranked.classList.add('hidden');found.classList.add('hidden');roulette.classList.add('hidden')}
  function cancelRanked(){clearFlow();hideFlowScreens();home.classList.remove('hidden');window.rankedMatchActive=false}
- function showSelection(){found.classList.add('hidden');buildRankRoster();ranked.classList.remove('hidden');pick=null;locked=false;seconds=10;timerEl.textContent=seconds;timerEl.parentElement.classList.remove('danger');lockBtn.disabled=true;choiceText.textContent='NINGÚN LUCHADOR ELEGIDO';[...rosterEl.children].forEach(c=>c.classList.remove('chosen'));tick=setInterval(()=>{seconds--;timerEl.textContent=Math.max(0,seconds);timerEl.parentElement.classList.toggle('danger',seconds<=3);if(seconds<=0)finishPick()},1000)}
- function openRanked(){clearFlow();hideFlowScreens();home.classList.add('hidden');tag.classList.add('hidden');search.classList.remove('hidden');opponent=usernames[Math.floor(Math.random()*usernames.length)];let t=Math.floor(Math.random()*tips.length);tipEl.textContent=tips[t];tipTick=setInterval(()=>{t=(t+1)%tips.length;tipEl.animate([{opacity:0},{opacity:1}],{duration:320});tipEl.textContent=tips[t]},2300);later(()=>{clearInterval(tipTick);search.classList.add('hidden');found.classList.remove('hidden');botUserEl.textContent=opponent;detailEl.textContent='Conexión estable · Preparando selección de personajes';later(showSelection,1500)},3200+Math.floor(Math.random()*1700))}
- function prepareRoulette(){ranked.classList.add('hidden');selected[0]=pick;let bot=Math.floor(Math.random()*fighters.length);if(bot===pick&&fighters.length>1)bot=(bot+1+Math.floor(Math.random()*(fighters.length-1)))%fighters.length;selected[1]=bot;selectedSkinIndex[0]=0;selectedSkinIndex[1]=0;const mode=weightedMode();selectedMode=mode;selectedMap=compatibleRandomMap(mode);trainingDifficulty='hard';window.rankedMatchActive=true;window.rankedOpponentUser=opponent;runRoulette(mode,bot)}
+ function showSelection(){found.classList.add('hidden');chooseRankedArena();buildRankRoster();ranked.classList.remove('hidden');ranked.scrollTop=0;pick=null;locked=false;seconds=10;timerEl.textContent=seconds;timerEl.parentElement.classList.remove('danger');lockBtn.disabled=true;choiceText.textContent='NINGÚN LUCHADOR ELEGIDO';[...rosterEl.children].forEach(c=>c.classList.remove('chosen'));tick=setInterval(()=>{seconds--;timerEl.textContent=Math.max(0,seconds);timerEl.parentElement.classList.toggle('danger',seconds<=3);if(seconds<=0)finishPick()},1000)}
+ function openRanked(){clearFlow();hideFlowScreens();home.classList.add('hidden');tag.classList.add('hidden');search.classList.remove('hidden');const pickedRankedProfile=window.pickPixelClashRankedOpponent?.();
+opponent=pickedRankedProfile?.username||((Number(window.rankedBotSkill)||0)>=9?galacticUsernames:usernames)[Math.floor(Math.random()*((Number(window.rankedBotSkill)||0)>=9?galacticUsernames:usernames).length)];
+window.rankedOpponentProfile=pickedRankedProfile||null;let t=Math.floor(Math.random()*tips.length);tipEl.textContent=tips[t];tipTick=setInterval(()=>{t=(t+1)%tips.length;tipEl.animate([{opacity:0},{opacity:1}],{duration:320});tipEl.textContent=tips[t]},2300);later(()=>{clearInterval(tipTick);search.classList.add('hidden');found.classList.remove('hidden');botUserEl.textContent=opponent;detailEl.textContent='Conexión estable · Preparando selección de personajes';later(showSelection,1500)},3200+Math.floor(Math.random()*1700))}
+ function prepareRoulette(){ranked.classList.add('hidden');selected[0]=pick;let bot=Math.floor(Math.random()*fighters.length);if(bot===pick&&fighters.length>1)bot=(bot+1+Math.floor(Math.random()*(fighters.length-1)))%fighters.length;selected[1]=bot;selectedSkinIndex[0]=0;selectedSkinIndex[1]=0;selectedMode=pendingRankMode;selectedMap=pendingRankMap;trainingDifficulty='hard';window.rankedMatchActive=true;window.rankedOpponentUser=opponent;runRoulette(selectedMode,bot)}
  function runRoulette(finalMode,bot){const labels={classic:'CLÁSICO',hardcore:'HARDCORE',koth:'REY DE LA COLINA'};const pool=['classic','classic','hardcore','classic','koth','classic','hardcore','classic','classic'];strip.innerHTML='';const sequence=[];for(let i=0;i<22;i++)sequence.push(pool[Math.floor(Math.random()*pool.length)]);sequence.push(finalMode);sequence.forEach(m=>{const d=document.createElement('div');d.className='roulette-item';d.textContent=labels[m];strip.appendChild(d)});strip.style.transition='none';strip.style.transform='translateX(0)';rouletteResult.textContent='...';roulette.classList.remove('hidden');requestAnimationFrame(()=>requestAnimationFrame(()=>{const itemW=strip.firstElementChild.getBoundingClientRect().width;const windowW=strip.parentElement.clientWidth;const target=(sequence.length-1)*itemW-(windowW/2-itemW/2);strip.style.transition='transform 3.15s cubic-bezier(.08,.72,.12,1)';strip.style.transform=`translateX(${-target}px)`}));later(()=>{rouletteResult.textContent='MODO: '+labels[finalMode]},3200);later(()=>{roulette.classList.add('hidden');found.classList.remove('hidden');botUserEl.textContent=opponent;detailEl.textContent=fighters[pick].name+' vs '+fighters[bot].name+' · '+labels[selectedMode]+' · '+(maps[selectedMap]?.name||'MAPA');later(()=>{found.classList.add('hidden');tag.textContent='RIVAL: '+opponent;tag.classList.remove('hidden');beginMatch()},1450)},4050)}
  function finishPick(){if(locked)return;locked=true;clearInterval(tick);timerEl.parentElement.classList.remove('danger');if(pick==null)pick=Math.floor(Math.random()*fighters.length);prepareRoulette()}
  const logo=document.querySelector('#openRanked .ranked-emblem-shape img');if(logo)document.getElementById('rankedSearchLogo').src=logo.src;
@@ -14277,6 +14690,182 @@ pcLoadReplays();
 @media(max-width:620px){.rank-badge{padding:6px}}
 </style>
 
+
+<style id="ranked-exclusive-galactic-style">
+.rank-tone-galactic{
+ --rank-hi:#fffbd1;--rank-mid:#63f4ff;--rank-lo:#731cff;--rank-accent:#fff7a3
+}
+.rank-tone-galactic .rank-icon-svg{
+ filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #65efff) drop-shadow(0 0 22px #a94eff) drop-shadow(0 8px 6px #0009);
+ animation:galacticBadgeFloat 1.7s ease-in-out infinite alternate
+}
+.rank-tone-galactic .rank-icon-shield{stroke:#fff9b0;stroke-width:4}
+.rank-tone-galactic .rank-detail{stroke:#fff;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #63eeff)}
+
+.ranked-current-chip{
+ position:relative;z-index:4;display:flex;align-items:center;gap:10px;min-width:190px;padding:9px 12px;
+ border:2px solid #dff5ff;border-radius:15px;background:linear-gradient(145deg,#164b92,#071b45);
+ box-shadow:0 5px 0 #09295e,0 0 22px #65c9ff66,inset 0 1px 0 #ffffff44;color:#fff;overflow:hidden
+}
+.ranked-current-chip::after{
+ content:'';position:absolute;inset:-80%;background:conic-gradient(transparent,#ffffff22,transparent 23%);
+ animation:rankExclusiveSpin 7s linear infinite;pointer-events:none
+}
+.ranked-current-chip .rank-chip-icon{position:relative;z-index:1;width:48px;height:48px;flex:0 0 48px}
+.ranked-current-chip .rank-chip-copy{position:relative;z-index:1;min-width:0;text-align:left}
+.ranked-current-chip small{display:block;color:#a9dcff;font:6px 'Press Start 2P';margin-bottom:6px}
+.ranked-current-chip b{display:block;overflow:hidden;text-overflow:ellipsis;color:#fff26f;font:8px/1.4 'Press Start 2P';text-shadow:0 2px 0 #784311}
+.ranked-current-chip span{display:block;margin-top:5px;color:#d9efff;font:6px 'Press Start 2P'}
+#rankedSearchRankChip{margin:0 auto 17px}
+#rankedFoundRankChip{margin:14px auto 0;width:max-content;max-width:90%}
+#rankedHeaderRankChip{margin-left:auto}
+
+#rankedSearch,#rankedModeRoulette,#rankedMatchFound,#rankedSelect{
+ isolation:isolate
+}
+.rank-search-card,.roulette-card,.match-found-card,#rankedSelect .ranked-panel{
+ overflow:hidden!important
+}
+.rank-search-card .rank-search-title,.roulette-card .roulette-title,.match-found-card .match-found-kicker{
+ position:relative;z-index:3
+}
+#rankedSelect .ranked-panel::before{
+ content:'';position:absolute;inset:8px;border:1px solid #bde5ff44;border-radius:18px;pointer-events:none
+}
+#rankedSelect .ranked-panel::after{
+ content:'';position:absolute;left:-45%;top:-90%;width:38%;height:280%;
+ background:linear-gradient(90deg,transparent,#ffffff22,transparent);transform:rotate(18deg);
+ animation:rankPanelSheen 5.2s ease-in-out infinite;pointer-events:none
+}
+.rank-head{position:relative;overflow:hidden}
+.rank-head::before{
+ content:'';position:absolute;inset:-120%;background:conic-gradient(transparent,#ffffff20,transparent 20%,#68d5ff22,transparent 45%);
+ animation:rankExclusiveSpin 10s linear infinite;pointer-events:none
+}
+.rank-head>*{position:relative;z-index:1}
+.rank-fighter canvas{filter:drop-shadow(0 7px 5px #0008)}
+.rank-fighter:hover canvas{animation:rankFighterBounce .42s cubic-bezier(.2,1.45,.35,1)}
+.rank-lock{position:relative;overflow:hidden}
+.rank-lock::after{
+ content:'';position:absolute;inset:-80%;background:conic-gradient(transparent,#fff7,transparent 22%);
+ animation:rankExclusiveSpin 2.7s linear infinite;pointer-events:none
+}
+
+/* Fondo totalmente especial al alcanzar GALÁCTICO DIVINO. */
+#rankedSearch.ranked-galactic-divine,
+#rankedModeRoulette.ranked-galactic-divine,
+#rankedMatchFound.ranked-galactic-divine,
+#rankedSelect.ranked-galactic-divine{
+ background:
+  radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),
+  radial-gradient(circle at 78% 23%,#70f5ff 0 2px,transparent 3px),
+  radial-gradient(circle at 60% 78%,#fff38a 0 1px,transparent 2px),
+  radial-gradient(circle at 30% 68%,#cf7dff 0 2px,transparent 3px),
+  radial-gradient(ellipse at 50% 50%,rgba(54,62,211,.94),rgba(35,5,82,.98) 48%,#030616 78%)!important;
+ background-size:105px 105px,170px 170px,135px 135px,210px 210px,100% 100%!important;
+ animation:galacticRankStars 14s linear infinite
+}
+.ranked-galactic-divine::before{
+ opacity:.82!important;
+ background:
+  conic-gradient(from 20deg at 50% 50%,transparent,#56efff44,transparent 16%,#b755ff55,transparent 34%,#ffe77e44,transparent 53%)!important;
+ animation:rankExclusiveSpin 8s linear infinite!important
+}
+.ranked-galactic-divine .rank-search-card,
+.ranked-galactic-divine .roulette-card,
+.ranked-galactic-divine .match-found-card,
+#rankedSelect.ranked-galactic-divine .ranked-panel{
+ border-color:#fff8a8!important;
+ background:
+  radial-gradient(circle at 50% 0,rgba(112,245,255,.24),transparent 34%),
+  linear-gradient(145deg,rgba(25,10,83,.98),rgba(8,14,58,.98) 58%,rgba(72,13,112,.98))!important;
+ box-shadow:0 0 0 4px #82f4ff,0 0 0 8px #8d3dff99,0 28px 80px #000c,0 0 55px #6ff4ff99,inset 0 2px 0 #fff8!important
+}
+.ranked-galactic-divine .rank-head{
+ border-color:#fff3a0!important;
+ background:linear-gradient(90deg,#42158f,#096ea7 48%,#8724bd)!important;
+ box-shadow:0 8px 0 #16052f,0 0 26px #69efffaa!important
+}
+.ranked-galactic-divine .rank-title{
+ color:#fff;text-shadow:0 3px 0 #481178,0 0 10px #fff,0 0 24px #65f5ff!important
+}
+.ranked-galactic-divine .rank-fighter{
+ border-color:#8cecff66!important;
+ background:linear-gradient(155deg,rgba(66,42,160,.75),rgba(5,15,62,.98) 72%)!important;
+ box-shadow:0 8px 18px #0008,inset 0 1px 0 #ffffff33,0 0 12px #70eeff33!important
+}
+.ranked-galactic-divine .rank-fighter:hover,
+.ranked-galactic-divine .rank-fighter.chosen{
+ border-color:#fff7a0!important;
+ box-shadow:inset 0 0 0 3px #73efff,0 0 22px #fff,0 0 42px #9a4dff,0 12px 26px #0009!important
+}
+.ranked-galactic-divine .ranked-current-chip{
+ border-color:#fff6a6;
+ background:
+  radial-gradient(circle at 15% 20%,#fff 0 1px,transparent 2px),
+  linear-gradient(145deg,#371174,#073c78 58%,#7e228e);
+ box-shadow:0 5px 0 #17052e,0 0 20px #fff,0 0 42px #69f1ff,inset 0 1px 0 #fff8
+}
+.ranked-galactic-divine .ranked-current-chip b{
+ color:#fff;text-shadow:0 2px 0 #5e1683,0 0 8px #fff,0 0 18px #5ff3ff
+}
+.ranked-galactic-divine .rank-search-title,
+.ranked-galactic-divine .match-found-vs,
+.ranked-galactic-divine .roulette-result{
+ color:#fff;text-shadow:0 4px 0 #5e168d,0 0 12px #fff,0 0 28px #60f4ff!important
+}
+.ranked-galactic-divine .match-found-kicker::after{
+ content:' · NIVEL MÁXIMO';color:#fff19a
+}
+#rankedProgressCard.galactic-divine{
+ border-color:#fff49c;
+ background:
+  radial-gradient(circle at 15% 20%,#fff 0 1px,transparent 2px),
+  radial-gradient(circle at 76% 28%,#66efff 0 2px,transparent 3px),
+  radial-gradient(circle at 80% 82%,#fff08d 0 1px,transparent 2px),
+  conic-gradient(from 220deg,#090b3e,#4a1286,#0874a8,#b3892b,#841db4,#090b3e)!important;
+ background-size:90px 90px,130px 130px,110px 110px,100% 100%!important;
+ box-shadow:0 0 0 4px #6ff1ff,0 0 0 8px #9d46ff77,0 20px 48px #000b,0 0 50px #68efffaa!important
+}
+#rankedProgressCard.galactic-divine::before{animation-duration:3s;background:conic-gradient(transparent,#fff8,transparent 18%,#5ff4ff99,transparent 42%,#ffe87988,transparent 67%)}
+#rankedProgressCard.galactic-divine .rank-name{
+ color:#fff;text-shadow:0 3px 0 #6a168d,0 0 10px #fff,0 0 23px #5cf3ff;font-size:clamp(12px,2.3vw,22px)
+}
+#rankedProgressCard.galactic-divine .rank-progress-fill{
+ background:linear-gradient(90deg,#6b21ff,#55efff,#fff,#ffe66c,#d03cff);
+ animation:galacticProgressFlow 1.4s linear infinite;background-size:220% 100%
+}
+#rankedProgressCard.galactic-divine .rank-promotion{
+ background:
+  radial-gradient(circle,#fff 0 7%,#fff7a5 12%,#60efff 26%,#8b34e8dd 52%,#090523f5 78%)!important
+}
+#rankedProgressCard.galactic-divine .rank-promotion b{
+ text-shadow:0 6px 0 #5d1688,0 0 18px #fff,0 0 45px #5ff4ff!important
+}
+#rankedProgressCard.galactic-divine .rank-promotion span{
+ color:#fff;text-shadow:0 3px 0 #5b167e,0 0 15px #fff;font-size:clamp(12px,2.4vw,24px)
+}
+#victory.ranked-galactic-divine{
+ background:
+  radial-gradient(circle at 15% 20%,#fff 0 1px,transparent 2px),
+  radial-gradient(circle at 78% 22%,#69f2ff 0 2px,transparent 3px),
+  radial-gradient(circle at 40% 75%,#ffe987 0 1px,transparent 2px),
+  radial-gradient(ellipse at 50% 50%,#3b208e,#0a092d 68%,#02030d)!important;
+ background-size:105px 105px,170px 170px,135px 135px,100% 100%!important
+}
+@media(max-width:760px){
+ #rankedHeaderRankChip{width:100%;margin:10px 0 0}
+ .rank-head{flex-wrap:wrap}
+ .ranked-current-chip{min-width:0}
+}
+@keyframes rankExclusiveSpin{to{transform:rotate(360deg)}}
+@keyframes rankPanelSheen{0%,62%{left:-45%}100%{left:140%}}
+@keyframes rankFighterBounce{50%{transform:translateY(-7px) scale(1.08)}}
+@keyframes galacticBadgeFloat{to{transform:translateY(-4px) scale(1.04)}}
+@keyframes galacticRankStars{to{background-position:105px 105px,-170px 170px,135px -135px,-210px 210px,0 0}}
+@keyframes galacticProgressFlow{to{background-position:220% 0}}
+</style>
+
 <script id="ranked-progression-script">
 (()=>{
  const rankIcon=(tone,body)=>`<svg class="rank-icon-svg" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g-${tone}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--rank-hi)"/><stop offset=".5" stop-color="var(--rank-mid)"/><stop offset="1" stop-color="var(--rank-lo)"/></linearGradient></defs><path class="rank-icon-shield" d="M50 4 88 18v29c0 24-15 39-38 49C27 86 12 71 12 47V18Z" fill="url(#g-${tone})"/><path class="rank-icon-rim" d="M50 9 82 21v25c0 20-12 34-32 43-20-9-32-23-32-43V21Z"/><path class="rank-icon-glint" d="M25 24 50 15 75 24 67 31 50 25 33 31Z"/>${body}</svg>`;
@@ -14289,11 +14878,14 @@ pcLoadReplays();
   {name:'DIAMANTE',min:800,max:1099,tone:'diamond',icon:rankIcon('diamond','<path class="rank-mark" d="m50 22 24 24-24 29-24-29Z"/><path class="rank-detail" d="M26 46h48M38 34l12 41 12-41M26 46l24-12 24 12"/>')},
   {name:'ÉLITE',min:1100,max:1499,tone:'elite',icon:rankIcon('elite','<path class="rank-mark" d="m50 20 10 17 20 5-14 14 3 20-19-9-19 9 3-20-14-14 20-5Z"/><path class="rank-detail" d="M50 31v28M36 45h28"/>')},
   {name:'MAESTRO',min:1500,max:1899,tone:'master',icon:rankIcon('master','<path class="rank-mark" d="M27 63 38 30l12 14 12-14 11 33-23 13Z"/><path class="rank-detail" d="M38 54h24M50 44v30"/>')},
-  {name:'LEGENDARIO',min:1900,max:999999,tone:'legendary',icon:rankIcon('legendary','<path class="rank-mark" d="M50 18 61 34l19 5-13 14 2 20-19-9-19 9 2-20-13-14 19-5Z"/><path class="rank-detail" d="m50 31 6 12 13 2-10 9 3 13-12-6-12 6 3-13-10-9 13-2Z"/>')}
+  {name:'LEGENDARIO',min:1900,max:2399,tone:'legendary',icon:rankIcon('legendary','<path class="rank-mark" d="M50 18 61 34l19 5-13 14 2 20-19-9-19 9 2-20-13-14 19-5Z"/><path class="rank-detail" d="m50 31 6 12 13 2-10 9 3 13-12-6-12 6 3-13-10-9 13-2Z"/>')},
+  {name:'GALÁCTICO DIVINO',min:2400,max:999999,tone:'galactic',icon:rankIcon('galactic','<path class="rank-mark" d="M50 15 60 31l20 3-12 15 7 20-19-7-6 19-6-19-19 7 7-20-12-15 20-3Z"/><circle class="rank-detail" cx="50" cy="48" r="15"/><path class="rank-detail" d="M50 22v12M50 62v15M24 48h13M63 48h13M33 31l9 9M58 56l10 10M67 31l-9 9M42 56l-10 10"/>')}
  ];
  const key='pixelClashRankedPointsV1';
  const getPoints=()=>Math.max(0,Number(localStorage.getItem(key))||0);
  const getRank=p=>{let i=ranks.length-1;for(let n=0;n<ranks.length;n++){if(p>=ranks[n].min&&p<=ranks[n].max){i=n;break}}return{i,...ranks[i]}};
+ window.pixelClashRanks=ranks;
+ window.getPixelClashRank=getRank;
  function setBotSkill(){window.rankedBotSkill=getRank(getPoints()).i}
  setBotSkill();
  document.getElementById('openRanked')?.addEventListener('click',setBotSkill,true);
@@ -14315,10 +14907,13 @@ pcLoadReplays();
   const newPoints=Math.max(0,oldPoints+(won?gain:-gain));
   localStorage.setItem(key,String(newPoints));
   const newRank=getRank(newPoints);window.rankedBotSkill=newRank.i;
+  window.refreshRankedExclusiveUI?.();
   const head=card.querySelector('.rank-result-head'),change=card.querySelector('.rank-points-change');
   head.textContent=won?'¡VICTORIA RANKED!':'DERROTA RANKED';head.classList.toggle('loss',!won);
   change.textContent=(won?'+':'-')+gain+' PUNTOS';change.classList.toggle('loss',!won);
   card.querySelector('.rank-name').textContent=newRank.name;const rankBadge=card.querySelector('.rank-badge');rankBadge.className='rank-badge rank-tone-'+newRank.tone;rankBadge.innerHTML=newRank.icon;
+  card.dataset.rankTone=newRank.tone;card.classList.toggle('galactic-divine',newRank.tone==='galactic');
+  victory.classList.toggle('ranked-galactic-divine',newRank.tone==='galactic');
   card.querySelector('.rank-current-points').textContent=newPoints+' PUNTOS';
   card.querySelector('.rank-next').textContent=newRank.i<ranks.length-1?'SIGUIENTE: '+ranks[newRank.i+1].name:'RANGO MÁXIMO';
   const span=Math.max(1,newRank.max-newRank.min+1),pct=newRank.i===ranks.length-1?100:Math.max(0,Math.min(100,(newPoints-newRank.min)/span*100));
@@ -14336,6 +14931,64 @@ pcLoadReplays();
   document.getElementById('rankedOpponentTag')?.classList.add('hidden');
   setBotSkill();setTimeout(()=>document.getElementById('openRanked')?.click(),120);
  });
+})();
+</script>
+
+
+<script id="ranked-exclusive-ui-script">
+(()=>{
+ const key='pixelClashRankedPointsV1';
+ const screens=[
+  document.getElementById('rankedSearch'),
+  document.getElementById('rankedSelect'),
+  document.getElementById('rankedMatchFound'),
+  document.getElementById('rankedModeRoulette')
+ ].filter(Boolean);
+
+ function makeChip(id,parent,position='append'){
+  let chip=document.getElementById(id);
+  if(chip)return chip;
+  chip=document.createElement('div');chip.id=id;chip.className='ranked-current-chip';
+  chip.innerHTML='<div class="rank-chip-icon"></div><div class="rank-chip-copy"><small>TU RANGO ACTUAL</small><b>CARTÓN</b><span>0 PUNTOS</span></div>';
+  if(position==='before-title'){
+   const title=parent.querySelector('.rank-search-title');
+   parent.insertBefore(chip,title);
+  }else if(position==='after-kicker'){
+   const kicker=parent.querySelector('.match-found-kicker');
+   kicker.insertAdjacentElement('afterend',chip);
+  }else parent.appendChild(chip);
+  return chip;
+ }
+ const searchChip=makeChip('rankedSearchRankChip',document.querySelector('.rank-search-card'),'before-title');
+ const headerChip=makeChip('rankedHeaderRankChip',document.querySelector('#rankedSelect .rank-head'));
+ const foundChip=makeChip('rankedFoundRankChip',document.querySelector('.match-found-card'),'after-kicker');
+
+ function readPoints(){
+  try{return Math.max(0,Number(localStorage.getItem(key))||0)}catch(_){return 0}
+ }
+ function getRank(points){
+  if(typeof window.getPixelClashRank==='function')return window.getPixelClashRank(points);
+  return{i:0,name:'CARTÓN',tone:'cardboard',icon:'',min:0,max:99};
+ }
+ function fillChip(chip,rank,points){
+  if(!chip)return;
+  chip.className='ranked-current-chip rank-tone-'+rank.tone;
+  chip.querySelector('.rank-chip-icon').innerHTML=rank.icon||'';
+  chip.querySelector('b').textContent=rank.name;
+  chip.querySelector('span').textContent=points+' PUNTOS';
+ }
+ function refresh(){
+  const points=readPoints(),rank=getRank(points);
+  [searchChip,headerChip,foundChip].forEach(chip=>fillChip(chip,rank,points));
+  const divine=rank.tone==='galactic';
+  screens.forEach(screen=>screen.classList.toggle('ranked-galactic-divine',divine));
+  document.getElementById('victory')?.classList.toggle('ranked-galactic-divine',divine&&window.rankedMatchActive);
+ }
+ window.refreshRankedExclusiveUI=refresh;
+ document.getElementById('openRanked')?.addEventListener('click',()=>setTimeout(refresh,0),true);
+ document.getElementById('rankedNewMatch')?.addEventListener('click',()=>setTimeout(refresh,0));
+ window.addEventListener('storage',event=>{if(event.key===key)refresh()});
+ refresh();
 })();
 </script>
 
@@ -14403,6 +15056,1763 @@ pcLoadReplays();
   },true);
 })();
 </script>
+
+
+<style id="pixel-clash-profile-style">
+#profileButton{
+  position:absolute;right:78px;top:11px;z-index:12;height:54px;min-width:142px;padding:0 16px 0 8px;
+  border:3px solid #171717;border-radius:999px;background:linear-gradient(180deg,#fff 0%,#edf5f8 55%,#bdced7 100%);
+  box-shadow:0 6px 0 #657987,0 9px 0 #1d2226,0 13px 22px #001a4c55,inset 0 2px 0 #fff;
+  display:flex;align-items:center;gap:9px;color:#111;font:9px 'Press Start 2P';letter-spacing:.2px;
+  transition:transform .12s,filter .12s;overflow:hidden;pointer-events:auto!important
+}
+#profileButton::before{
+  content:'';position:absolute;inset:-50%;background:linear-gradient(115deg,transparent 38%,#ffffffdd 49%,transparent 60%);
+  transform:translateX(-125%);animation:profileButtonSweep 3.8s ease-in-out infinite;pointer-events:none
+}
+#profileButton:hover{transform:translateY(-4px) scale(1.04);filter:brightness(1.1)}
+#profileButton:active{transform:translateY(4px) scale(.96);box-shadow:0 2px 0 #657987,0 5px 0 #1d2226}
+.profile-button-avatar{
+  position:relative;z-index:1;width:38px;height:38px;border:2px solid #151515;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(145deg,#5fc6ff,#2469c8 72%);box-shadow:inset 0 2px 0 #ffffffbb,0 3px 0 #153f78;
+  color:#fff;text-shadow:0 2px 0 #16467f;font:9px 'Press Start 2P'
+}
+#profileButtonName{position:relative;z-index:1;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+#profileMenu{
+  z-index:79;padding:24px;
+  background-color:#8fc0ff;
+  background-image:
+    linear-gradient(180deg,rgba(242,250,255,.72),rgba(65,132,230,.48)),
+    linear-gradient(45deg,rgba(255,255,255,.30) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.30) 75%),
+    linear-gradient(45deg,rgba(255,255,255,.30) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.30) 75%);
+  background-size:auto,92px 92px,92px 92px;background-position:0 0,0 0,46px 46px
+}
+#profileMenu .profile-panel{
+  position:relative;width:min(1080px,94vw);max-height:91vh;padding:30px 32px 34px;
+  border:4px solid #fff;border-radius:28px;background:linear-gradient(160deg,#f8ffff,#e6f5f6 62%,#d5e9ee);
+  box-shadow:0 18px 0 #718b99,0 25px 0 #263a49,0 38px 65px #123c7680,inset 0 0 0 3px #b8d5df;
+  color:#14202d;overflow:auto
+}
+#profileMenu:not(.hidden) .profile-panel{animation:profilePanelIn .46s cubic-bezier(.18,1.2,.25,1) both}
+#profileBack{position:absolute;left:20px;top:19px;z-index:4}
+.profile-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:5px 4px 24px 78px}
+.profile-kicker{margin-bottom:8px;color:#2874c6;font:8px 'Press Start 2P';letter-spacing:.8px}
+.profile-title-row h2{margin:0;color:#111e2b;font:clamp(25px,4vw,43px) 'Press Start 2P';text-shadow:3px 3px 0 #b6d7e7}
+.profile-save-state{
+  margin-top:8px;padding:9px 12px;border:2px solid #17354e;border-radius:999px;background:#dff8e8;
+  color:#197441;font:7px 'Press Start 2P';box-shadow:3px 4px 0 #8cb7a0
+}
+.profile-save-state.saving{background:#fff1b9;color:#9a5f00;box-shadow:3px 4px 0 #c7a45b}
+
+.profile-layout{display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:24px;align-items:stretch}
+.profile-identity-card{
+  padding:20px;border:3px solid #1c2b36;border-radius:24px;background:linear-gradient(160deg,#174f9b,#08214e 75%);
+  box-shadow:8px 9px 0 #16334e,0 18px 30px #143b6a44,inset 0 2px 0 #ffffff33;color:#fff
+}
+.profile-portrait-shell{
+  position:relative;width:min(220px,100%);aspect-ratio:1;margin:0 auto 19px;border:4px solid #fff;border-radius:24px;
+  background:radial-gradient(circle at 50% 34%,#b9edff,#62a9ef 58%,#1e559c);box-shadow:0 8px 0 #102d58,0 14px 25px #0007;
+  overflow:hidden
+}
+#profileFavoriteCanvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+.profile-level-tag{
+  position:absolute;left:10px;bottom:9px;padding:6px 8px;border:2px solid #111;border-radius:999px;background:#ffda45;
+  color:#141414;font:7px 'Press Start 2P';box-shadow:2px 3px 0 #9c6518
+}
+.profile-field{display:grid;gap:8px;margin-top:15px}
+.profile-field>span{font:7px 'Press Start 2P';color:#bde6ff}
+#profileUsername,#profileFavorite{
+  width:100%;min-height:44px;padding:11px 12px;border:3px solid #17202a;border-radius:12px;background:#fff;
+  color:#17202a;font:9px 'Press Start 2P';box-shadow:0 5px 0 #91aab8;outline:none;pointer-events:auto!important
+}
+#profileUsername:focus,#profileFavorite:focus{border-color:#ffbd27;box-shadow:0 5px 0 #b87513,0 0 0 4px #ffe79488}
+.profile-favorite-role{margin-top:17px;padding-top:14px;border-top:1px solid #ffffff33;color:#d8efff;font:8px/1.55 'Press Start 2P';text-align:center}
+
+.profile-main{display:grid;gap:20px;min-width:0}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.profile-stat-card{
+  position:relative;min-height:155px;padding:20px;border:3px solid #1e2a33;border-radius:21px;
+  background:linear-gradient(150deg,#fff,#e8f5f8);box-shadow:7px 8px 0 #829aa6,0 15px 24px #3159782e;overflow:hidden
+}
+.profile-stat-card::after{content:'';position:absolute;right:-25px;bottom:-36px;width:105px;height:105px;border-radius:50%;background:#4d9ce622}
+.profile-stat-card small{display:block;color:#356b9e;font:7px 'Press Start 2P'}
+.profile-stat-card strong{display:block;margin:20px 0 12px;color:#132334;font:clamp(25px,4vw,45px) 'Press Start 2P';text-shadow:3px 3px 0 #bdd9e8}
+.profile-stat-card span{color:#566b79;font:7px/1.5 'Press Start 2P'}
+.profile-rank-stat{background:linear-gradient(150deg,#fff9cf,#f2df8f)}
+.profile-rank-stat strong{font-size:clamp(18px,3vw,32px);color:#5b3c0d;text-shadow:3px 3px 0 #ffe772}
+
+.profile-inventory-section{
+  padding:20px;border:3px solid #1d2b36;border-radius:22px;background:linear-gradient(160deg,#183f76,#081d43);
+  box-shadow:8px 9px 0 #142c47,0 16px 28px #1a427144;color:#fff
+}
+.profile-section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:17px}
+.profile-section-head small{color:#92cef9;font:7px 'Press Start 2P'}
+.profile-section-head h3{margin:7px 0 0;font:18px 'Press Start 2P'}
+#profileInventoryTotal{padding:8px 10px;border:2px solid #fff;border-radius:999px;background:#2e75bd;font:7px 'Press Start 2P'}
+.profile-inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.profile-inventory-item{
+  min-height:92px;padding:14px;border:2px solid #bde4ff;border-radius:15px;background:linear-gradient(145deg,#2d70b2,#17447a);
+  box-shadow:inset 0 2px 0 #ffffff33,0 5px 0 #0b2850
+}
+.profile-inventory-item b{display:block;margin-bottom:12px;color:#fff;font:17px 'Press Start 2P'}
+.profile-inventory-item span{display:block;color:#cceaff;font:7px/1.5 'Press Start 2P'}
+
+@media(max-width:760px){
+  #profileButton{right:64px;top:8px;min-width:105px;height:48px;padding-right:10px}
+  .profile-button-avatar{width:32px;height:32px}
+  #profileButtonName{font-size:7px;max-width:57px}
+  #profileMenu{padding:10px}
+  #profileMenu .profile-panel{width:96vw;max-height:94vh;padding:18px 16px 24px}
+  .profile-title-row{padding:7px 0 20px 56px}
+  .profile-save-state{display:none}
+  .profile-layout{grid-template-columns:1fr}
+  .profile-identity-card{display:grid;grid-template-columns:145px 1fr;column-gap:14px;align-items:center}
+  .profile-portrait-shell{grid-row:1/4;width:140px;margin:0}
+  .profile-field{margin-top:6px}
+  .profile-favorite-role{grid-column:1/-1}
+  .profile-stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:510px){
+  #profileButton{min-width:48px;width:48px;padding:0;justify-content:center}
+  #profileButtonName{display:none}
+  .profile-layout{display:block}
+  .profile-identity-card{display:block}
+  .profile-portrait-shell{width:165px;margin:0 auto 16px}
+  .profile-main{margin-top:18px}
+  .profile-stats{grid-template-columns:1fr}
+  .profile-inventory-grid{grid-template-columns:1fr}
+}
+@media(pointer:fine) and (hover:hover){
+  #profileButton,#profileBack,#profileUsername,#profileFavorite{cursor:none}
+}
+@keyframes profileButtonSweep{0%,64%{transform:translateX(-125%)}88%,100%{transform:translateX(125%)}}
+@keyframes profilePanelIn{0%{opacity:0;transform:translateY(38px) scale(.9)}70%{opacity:1;transform:translateY(-5px) scale(1.015)}100%{transform:none}}
+</style>
+
+
+
+<style id="pixel-clash-profile-deluxe-style">
+#profileMenu{
+ --profile-name-color:#63d9ff;
+ background:
+  radial-gradient(circle at 16% 20%,rgba(255,255,255,.92) 0 2px,transparent 3px),
+  radial-gradient(circle at 78% 16%,rgba(255,245,168,.75) 0 2px,transparent 3px),
+  radial-gradient(circle at 66% 74%,rgba(162,225,255,.9) 0 2px,transparent 3px),
+  radial-gradient(circle at 28% 82%,rgba(255,255,255,.7) 0 1px,transparent 2px),
+  linear-gradient(135deg,#bdeaff 0%,#77b7ff 40%,#7c79ee 72%,#314eae 100%)!important;
+ background-size:170px 170px,230px 230px,190px 190px,130px 130px,100% 100%!important;
+ animation:profileSkyDrift 17s linear infinite;
+}
+#profileMenu::before,#profileMenu::after{
+ content:'';position:absolute;inset:-25%;pointer-events:none
+}
+#profileMenu::before{
+ background:conic-gradient(from 40deg,transparent 0 12%,rgba(255,255,255,.18) 17%,transparent 23% 48%,rgba(129,223,255,.18) 55%,transparent 62%);
+ animation:profileAuraSpin 24s linear infinite
+}
+#profileMenu::after{
+ inset:0;opacity:.42;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.32) 48%,transparent 64%);
+ transform:translateX(-120%);animation:profileScreenSheen 6.5s ease-in-out infinite
+}
+#profileMenu .profile-panel{
+ z-index:1;isolation:isolate;
+ background:
+  radial-gradient(circle at 92% 10%,rgba(108,200,255,.22),transparent 24%),
+  linear-gradient(155deg,rgba(255,255,255,.98),rgba(227,246,255,.96) 58%,rgba(214,229,255,.96))!important;
+ box-shadow:0 18px 0 #647da0,0 25px 0 #203455,0 38px 70px #09275c99,inset 0 0 0 3px #c9e7f5,0 0 45px #bcf1ff99!important
+}
+#profileMenu .profile-panel::before{
+ content:'';position:absolute;inset:9px;border:1px solid rgba(68,137,200,.23);border-radius:19px;pointer-events:none
+}
+#profileMenu .profile-panel::after{
+ content:'';position:absolute;z-index:-1;left:-20%;top:-65%;width:36%;height:230%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.52),transparent);
+ transform:rotate(18deg);animation:profileCardSheen 5.8s ease-in-out infinite
+}
+.profile-title-row h2{
+ background:linear-gradient(180deg,#fff 0%,#6dccff 38%,#3a72dc 70%,#5029ac 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent!important;
+ filter:drop-shadow(0 4px 0 #183d76) drop-shadow(0 0 12px #6ad8ff);
+ text-shadow:none!important;letter-spacing:2px
+}
+.profile-kicker{color:#6b38c8!important;text-shadow:0 0 10px #cfa8ff}
+.profile-save-state{animation:profileSavedPulse 2.1s ease-in-out infinite}
+.profile-identity-card{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(circle at 50% 5%,rgba(103,218,255,.35),transparent 33%),
+  linear-gradient(155deg,#1d68bd,#172f83 52%,#101445 100%)!important;
+ box-shadow:8px 9px 0 #102d58,0 18px 35px #0f2f6790,inset 0 2px 0 #ffffff55,0 0 28px #4dbeff66!important
+}
+.profile-identity-card::before{
+ content:'';position:absolute;inset:-50%;z-index:-1;
+ background:conic-gradient(transparent,#82e5ff33,transparent 22%,#fff0a933,transparent 48%);
+ animation:profileAuraSpin 10s linear infinite
+}
+.profile-identity-card::after{
+ content:'';position:absolute;left:-75%;top:-30%;width:50%;height:170%;
+ background:linear-gradient(90deg,transparent,#ffffff30,transparent);
+ transform:rotate(15deg);animation:profileIdentitySheen 4.4s ease-in-out infinite;pointer-events:none
+}
+.profile-portrait-shell{
+ border-color:#e9fbff!important;
+ box-shadow:0 8px 0 #102d58,0 14px 25px #0007,0 0 0 5px #51c8ff55,0 0 32px #63d9ff99!important;
+ animation:profilePortraitFloat 2.8s ease-in-out infinite
+}
+.profile-name-showcase{
+ position:relative;margin:4px 0 15px;padding:15px 12px;border:2px solid #aee8ff;border-radius:15px;
+ background:linear-gradient(145deg,rgba(13,29,81,.72),rgba(71,37,139,.62));
+ box-shadow:inset 0 1px 0 #ffffff44,0 6px 0 #091c4b;overflow:hidden;text-align:center
+}
+.profile-name-showcase::before{
+ content:'';position:absolute;inset:0;
+ background:linear-gradient(110deg,transparent 24%,rgba(255,255,255,.25) 46%,transparent 68%);
+ transform:translateX(-120%);animation:profileNameSheen 3.8s ease-in-out infinite
+}
+.profile-name-showcase span,.profile-name-showcase i{position:relative;z-index:1;display:block;font:6px 'Press Start 2P';font-style:normal;color:#bdeaff}
+#profileNamePreview{
+ position:relative;z-index:1;display:block;max-width:100%;margin:12px 0 10px;overflow:hidden;text-overflow:ellipsis;
+ color:var(--profile-name-color);font-size:clamp(17px,2.4vw,25px);line-height:1.35;white-space:nowrap;
+ text-shadow:0 3px 0 #06183e,0 0 10px var(--profile-name-color),0 0 22px var(--profile-name-color)
+}
+.profile-name-customization{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:10px;align-items:end}
+.profile-name-customization .profile-field{margin-top:9px}
+#profileNameFont,#profileNameColor{
+ width:100%;min-height:44px;border:3px solid #17202a;border-radius:12px;background:#fff;
+ box-shadow:0 5px 0 #91aab8;pointer-events:auto!important
+}
+#profileNameFont{padding:8px;color:#17202a;font:8px 'Press Start 2P'}
+#profileNameColor{padding:5px;cursor:pointer}
+.profile-color-presets{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin:11px 0 3px}
+.profile-color-preset{
+ position:relative;width:27px;height:27px;padding:0;border:3px solid #fff;border-radius:50%;
+ background:var(--preset-color);box-shadow:0 3px 0 #14254b,0 0 10px var(--preset-color);
+ transition:.14s;pointer-events:auto!important
+}
+.profile-color-preset:hover,.profile-color-preset.selected{transform:translateY(-3px) scale(1.13);box-shadow:0 6px 0 #14254b,0 0 17px var(--preset-color)}
+.profile-color-preset.selected::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-shadow:0 2px 2px #000;font:bold 13px Arial}
+.profile-stat-card{
+ transition:transform .18s,box-shadow .18s;
+ background:
+  radial-gradient(circle at 90% 8%,rgba(92,184,255,.18),transparent 27%),
+  linear-gradient(150deg,#fff,#e8f5f8)!important
+}
+.profile-stat-card:hover{transform:translateY(-5px) rotate(-.3deg);box-shadow:9px 13px 0 #829aa6,0 20px 32px #3159784c}
+.profile-rank-stat{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(145deg,#fff4b6,#f3cc5b 65%,#d28d1e)!important
+}
+.profile-rank-stat::before{
+ content:'RANKED';position:absolute;right:-10px;top:19px;transform:rotate(16deg);
+ color:#ffffff4a;font:20px 'Press Start 2P';z-index:-1
+}
+.profile-rank-stat strong{position:relative;z-index:1}
+.profile-rank-stat.rank-card-tone-diamond{background:linear-gradient(145deg,#efffff,#72dcff 55%,#315bdd)!important}
+.profile-rank-stat.rank-card-tone-elite{background:linear-gradient(145deg,#f7ddff,#ad65ee 55%,#48128f)!important;color:#fff}
+.profile-rank-stat.rank-card-tone-master{background:linear-gradient(145deg,#ffe1f3,#f45cac 52%,#7a176d)!important;color:#fff}
+.profile-rank-stat.rank-card-tone-legendary{background:linear-gradient(145deg,#fff59a,#ff8a35 52%,#8e2ce8)!important;color:#fff;box-shadow:7px 8px 0 #6c2c83,0 0 28px #ffb74499}
+.profile-rank-stat.rank-card-tone-galactic{
+ color:#fff;
+ background:
+  radial-gradient(circle at 18% 22%,#fff 0 1px,transparent 2px),
+  radial-gradient(circle at 72% 30%,#9ef7ff 0 2px,transparent 3px),
+  radial-gradient(circle at 84% 76%,#ffe987 0 1px,transparent 2px),
+  radial-gradient(circle at 32% 82%,#d9a7ff 0 2px,transparent 3px),
+  conic-gradient(from 210deg at 50% 50%,#07133f,#451181,#0867a8,#f0c34b,#9d3cff,#07133f)!important;
+ background-size:75px 75px,110px 110px,90px 90px,125px 125px,100% 100%!important;
+ box-shadow:7px 8px 0 #180735,0 0 0 3px #fff6a8,0 0 35px #7cf4ff,0 0 60px #b35cff99!important;
+ animation:galacticProfilePulse 1.9s ease-in-out infinite alternate
+}
+.profile-rank-stat.rank-card-tone-galactic::after{
+ content:'';position:absolute;inset:-60%;z-index:-1;background:conic-gradient(transparent,#fff6,transparent 18%,#8ef5ff77,transparent 42%,#ffe66c66,transparent 66%);
+ animation:profileAuraSpin 5s linear infinite
+}
+.profile-rank-stat.rank-card-tone-galactic small,
+.profile-rank-stat.rank-card-tone-galactic span{color:#e8faff!important}
+.profile-rank-stat.rank-card-tone-galactic strong{
+ color:#fff!important;font-size:clamp(14px,2.4vw,24px)!important;
+ text-shadow:0 3px 0 #45106f,0 0 11px #fff,0 0 24px #6ff4ff!important
+}
+.profile-inventory-section{
+ background:
+  radial-gradient(circle at 80% 0,rgba(108,217,255,.23),transparent 35%),
+  linear-gradient(160deg,#183f76,#081d43)!important
+}
+.profile-inventory-item{position:relative;overflow:hidden;transition:.17s}
+.profile-inventory-item::after{
+ content:'';position:absolute;left:-85%;top:-55%;width:42%;height:210%;
+ background:linear-gradient(90deg,transparent,#ffffff30,transparent);transform:rotate(15deg);
+ transition:left .5s
+}
+.profile-inventory-item:hover{transform:translateY(-4px) scale(1.02);filter:brightness(1.12)}
+.profile-inventory-item:hover::after{left:135%}
+#profileButtonName{
+ color:var(--profile-name-color,#111);
+ text-shadow:0 0 8px var(--profile-name-color,#fff)
+}
+@media(max-width:760px){
+ .profile-name-customization{grid-template-columns:minmax(0,1fr) 70px}
+ .profile-identity-card{align-items:start!important}
+ .profile-name-showcase{grid-column:2}
+ .profile-color-presets{grid-column:2}
+}
+@media(max-width:510px){
+ .profile-name-showcase,.profile-color-presets{grid-column:auto}
+}
+@keyframes profileSkyDrift{to{background-position:170px 170px,-230px 230px,190px -190px,-130px 130px,0 0}}
+@keyframes profileAuraSpin{to{transform:rotate(360deg)}}
+@keyframes profileScreenSheen{0%,58%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes profileCardSheen{0%,62%{left:-45%}100%{left:140%}}
+@keyframes profileIdentitySheen{0%,58%{left:-75%}100%{left:145%}}
+@keyframes profileNameSheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(130%)}}
+@keyframes profilePortraitFloat{50%{transform:translateY(-6px) rotate(.5deg)}}
+@keyframes profileSavedPulse{50%{filter:brightness(1.16);transform:scale(1.035)}}
+@keyframes galacticProfilePulse{to{filter:brightness(1.18);transform:translateY(-2px) scale(1.01)}}
+</style>
+
+
+<style id="pixel-clash-friends-style">
+.profile-friends-section{
+  position:relative;
+  padding:20px;
+  border:3px solid #1d2b36;
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 85% 0,rgba(114,240,255,.2),transparent 34%),
+    linear-gradient(160deg,#153f78,#071a3e);
+  box-shadow:8px 9px 0 #122b49,0 16px 28px #102f594f,inset 0 2px 0 #ffffff27;
+  color:#fff;
+  overflow:hidden
+}
+.profile-friends-section::before{
+  content:'';
+  position:absolute;
+  inset:-65%;
+  background:conic-gradient(transparent,#71dfff1e,transparent 22%,#ffffff16,transparent 49%);
+  animation:profileFriendsAura 13s linear infinite;
+  pointer-events:none
+}
+.profile-friends-section>*{position:relative;z-index:1}
+.profile-friends-head{margin-bottom:15px}
+.profile-player-code-card{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:15px;
+  padding:16px;
+  border:2px solid #bde9ff;
+  border-radius:16px;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.12),transparent 32%),
+    linear-gradient(145deg,#286eb9,#123d79);
+  box-shadow:0 6px 0 #0a2957,inset 0 1px 0 #ffffff55;
+  overflow:hidden
+}
+.profile-player-code-card::after{
+  content:'';
+  position:absolute;
+  left:-65%;
+  top:-60%;
+  width:38%;
+  height:220%;
+  background:linear-gradient(90deg,transparent,#ffffff3d,transparent);
+  transform:rotate(18deg);
+  animation:profileFriendSheen 4.6s ease-in-out infinite
+}
+.profile-player-code-card small,
+.profile-player-code-card span{
+  display:block;
+  color:#bfe8ff;
+  font:6px/1.5 'Press Start 2P'
+}
+#profilePlayerCode{
+  display:block;
+  margin:10px 0;
+  color:#fff36e;
+  font:clamp(19px,3vw,31px) 'Press Start 2P';
+  letter-spacing:3px;
+  text-shadow:0 3px 0 #88531a,0 0 13px #ffe55f
+}
+#profileCopyCode,#profileAddFriend{
+  min-height:42px;
+  padding:10px 13px;
+  border:3px solid #111d29;
+  border-radius:11px;
+  background:linear-gradient(#fff277,#f2a928);
+  color:#1b1a10;
+  font:7px 'Press Start 2P';
+  box-shadow:0 5px 0 #915515,0 0 15px #ffe65a55;
+  transition:.14s;
+  pointer-events:auto!important
+}
+#profileCopyCode:hover,#profileAddFriend:hover{
+  transform:translateY(-3px) scale(1.04);
+  filter:brightness(1.1);
+  box-shadow:0 8px 0 #915515,0 0 22px #ffe65a88
+}
+#profileCopyCode:active,#profileAddFriend:active{transform:translateY(3px)}
+.profile-add-friend{
+  padding:15px;
+  border:2px solid #6faee3;
+  border-radius:15px;
+  background:rgba(3,18,50,.58)
+}
+.profile-add-friend>label{
+  display:block;
+  margin-bottom:10px;
+  color:#bde7ff;
+  font:7px 'Press Start 2P'
+}
+.profile-add-friend-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#profileFriendCode{
+  min-width:0;
+  min-height:43px;
+  padding:10px 12px;
+  border:3px solid #17202a;
+  border-radius:11px;
+  background:#fff;
+  color:#17202a;
+  font:10px 'Press Start 2P';
+  text-transform:uppercase;
+  box-shadow:0 5px 0 #7997ab;
+  outline:none;
+  pointer-events:auto!important
+}
+#profileFriendCode:focus{border-color:#62d6ff;box-shadow:0 5px 0 #326fa0,0 0 0 4px #75dfff55}
+.profile-friend-message{
+  min-height:20px;
+  margin-top:10px;
+  color:#a9dfff;
+  font:6px/1.5 'Press Start 2P'
+}
+.profile-friend-message.success{color:#7effad}
+.profile-friend-message.error{color:#ff9c9c}
+.profile-friends-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:11px;
+  margin-top:15px
+}
+.profile-friend-card{
+  position:relative;
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr) auto;
+  align-items:center;
+  gap:11px;
+  min-height:76px;
+  padding:12px;
+  border:2px solid #85c7ef;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 95% 0,rgba(116,222,255,.17),transparent 35%),
+    linear-gradient(145deg,#225d9c,#102f62);
+  box-shadow:0 5px 0 #081f47,inset 0 1px 0 #ffffff35;
+  overflow:hidden;
+  transition:.16s
+}
+.profile-friend-card:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.profile-friend-avatar{
+  width:46px;
+  height:46px;
+  border:3px solid #fff;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#66cfff,#5d43cf);
+  color:#fff;
+  font:8px 'Press Start 2P';
+  box-shadow:0 4px 0 #163c75,0 0 14px #70dfff66
+}
+.profile-friend-copy{min-width:0}
+.profile-friend-copy b{
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#fff;
+  font:8px/1.5 'Press Start 2P';
+  white-space:nowrap
+}
+.profile-friend-copy small{
+  display:block;
+  margin-top:3px;
+  color:#a9dfff;
+  font:6px 'Press Start 2P'
+}
+.profile-friend-status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  font:6px 'Press Start 2P'
+}
+.profile-friend-status::before{
+  content:'';
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  box-shadow:0 0 10px currentColor
+}
+.profile-friend-status.online{color:#63ff9b}
+.profile-friend-status.online::before{background:#63ff9b}
+.profile-friend-status.offline{color:#9bb0c1}
+.profile-friend-status.offline::before{background:#7f92a2;box-shadow:none}
+.profile-remove-friend{
+  width:29px;
+  height:29px;
+  padding:0;
+  border:2px solid #ffc0c0;
+  border-radius:8px;
+  background:#9d2944;
+  color:#fff;
+  font:bold 15px Arial;
+  box-shadow:0 3px 0 #591326;
+  pointer-events:auto!important
+}
+.profile-remove-friend:hover{filter:brightness(1.18);transform:scale(1.08)}
+.profile-friends-empty{
+  grid-column:1/-1;
+  padding:23px;
+  border:2px dashed #72acd1;
+  border-radius:14px;
+  color:#a9d8f5;
+  text-align:center;
+  font:7px/1.7 'Press Start 2P';
+  background:#061a3b66
+}
+@media(max-width:720px){
+  .profile-friends-list{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .profile-player-code-card{align-items:flex-start;flex-direction:column}
+  .profile-add-friend-row{grid-template-columns:1fr}
+  #profileCopyCode,#profileAddFriend{width:100%}
+}
+@keyframes profileFriendsAura{to{transform:rotate(360deg)}}
+@keyframes profileFriendSheen{0%,60%{left:-65%}100%{left:140%}}
+</style>
+
+<script id="pixel-clash-profile-script">
+(()=>{
+ const PROFILE_KEY='pixelClashProfileV1';
+ const RANK_KEY='pixelClashRankedPointsV1';
+ const profileMenu=document.getElementById('profileMenu');
+ const profileButton=document.getElementById('profileButton');
+ const profileBack=document.getElementById('profileBack');
+ const usernameInput=document.getElementById('profileUsername');
+ const favoriteSelect=document.getElementById('profileFavorite');
+ const favoriteCanvas=document.getElementById('profileFavoriteCanvas');
+ const favoriteRole=document.getElementById('profileFavoriteRole');
+ const winsEl=document.getElementById('profileWins');
+ const rankEl=document.getElementById('profileRank');
+ const rankPointsEl=document.getElementById('profileRankPoints');
+ const inventoryGrid=document.getElementById('profileInventoryGrid');
+ const inventoryTotal=document.getElementById('profileInventoryTotal');
+ const saveState=document.getElementById('profileSaveState');
+ const profileButtonName=document.getElementById('profileButtonName');
+ const namePreview=document.getElementById('profileNamePreview');
+ const nameFontSelect=document.getElementById('profileNameFont');
+ const nameColorInput=document.getElementById('profileNameColor');
+ const colorPresets=document.getElementById('profileColorPresets');
+ const rankCard=document.getElementById('profileRankCard');
+ const playerCodeEl=document.getElementById('profilePlayerCode');
+ const copyCodeBtn=document.getElementById('profileCopyCode');
+ const friendCodeInput=document.getElementById('profileFriendCode');
+ const addFriendBtn=document.getElementById('profileAddFriend');
+ const friendMessage=document.getElementById('profileFriendMessage');
+ const friendsList=document.getElementById('profileFriendsList');
+ const friendsTotal=document.getElementById('profileFriendsTotal');
+
+ const FONT_STYLES={
+  pixel:{label:'PIXEL',css:"'Press Start 2P',monospace"},
+  arcade:{label:'ARCADE',css:"Impact,'Arial Black',sans-serif"},
+  techno:{label:'TECHNO',css:"Rajdhani,Arial,sans-serif"},
+  mono:{label:'TERMINAL',css:"'Courier New',monospace"},
+  bold:{label:'POWER',css:"'Arial Black',Arial,sans-serif"}
+ };
+ const NAME_COLORS=['#63d9ff','#ffe45e','#ff6fb7','#8dff8a','#c88cff','#ffffff','#ff784f'];
+
+ const rankTable=[
+  {name:'CARTÓN',min:0,max:99,tone:'cardboard'},{name:'MADERA',min:100,max:199,tone:'wood'},
+  {name:'BRONCE',min:200,max:349,tone:'bronze'},{name:'PLATA',min:350,max:549,tone:'silver'},
+  {name:'ORO',min:550,max:799,tone:'gold'},{name:'DIAMANTE',min:800,max:1099,tone:'diamond'},
+  {name:'ÉLITE',min:1100,max:1499,tone:'elite'},{name:'MAESTRO',min:1500,max:1899,tone:'master'},
+  {name:'LEGENDARIO',min:1900,max:2399,tone:'legendary'},
+  {name:'GALÁCTICO DIVINO',min:2400,max:Infinity,tone:'galactic'}
+ ];
+
+ let profile={username:'JUGADOR',favorite:'thomas',wins:0,nameFont:'pixel',nameColor:'#63d9ff',playerCode:'',friends:[]};
+ let savePulse=0;
+
+ function safeParse(raw,fallback){
+  try{return JSON.parse(raw)}catch(_){return fallback}
+ }
+ function storageGet(key){
+  try{return localStorage.getItem(key)}catch(_){return null}
+ }
+ function storageSet(key,value){
+  try{localStorage.setItem(key,value);return true}catch(_){return false}
+ }
+ function cleanUsername(value){
+  return String(value||'').replace(/[<>]/g,'').replace(/\s+/g,' ').trimStart().slice(0,18);
+ }
+ function normalizeFriendCode(value){
+  const clean=String(value||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,7);
+  if(!clean)return '';
+  return clean.startsWith('A')?clean:'A'+clean.replace(/^A+/,'');
+ }
+ function createPlayerCode(){
+  let seed='';
+  try{
+   const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);
+   seed=String((bytes[0]%99999)+1).padStart(5,'0');
+  }catch(_){
+   seed=String(Math.floor(Math.random()*99999)+1).padStart(5,'0');
+  }
+  return 'A'+seed;
+ }
+ function friendDisplayName(code){
+  return 'JUGADOR '+code.slice(-3);
+ }
+ function friendOnline(code){
+  let hash=0;
+  for(let i=0;i<code.length;i++)hash=(hash*31+code.charCodeAt(i))>>>0;
+  return ((hash+Math.floor(Date.now()/60000))%5)<2;
+ }
+ function setFriendMessage(message,type=''){
+  friendMessage.textContent=message;
+  friendMessage.className='profile-friend-message'+(type?' '+type:'');
+ }
+ function validFavorite(id){
+  return fighters.some(f=>f.id===id)?id:(fighters[0]?.id||'thomas');
+ }
+ function loadProfile(){
+  const saved=safeParse(storageGet(PROFILE_KEY),null);
+  if(saved&&typeof saved==='object'){
+   profile.username=cleanUsername(saved.username)||'JUGADOR';
+   profile.favorite=validFavorite(saved.favorite);
+   profile.wins=Math.max(0,Math.floor(Number(saved.wins)||0));
+   profile.nameFont=FONT_STYLES[saved.nameFont]?saved.nameFont:'pixel';
+   profile.nameColor=/^#[0-9a-f]{6}$/i.test(saved.nameColor||'')?saved.nameColor:'#63d9ff';
+   profile.playerCode=/^A[0-9]{2,6}$/.test(saved.playerCode||'')?saved.playerCode:createPlayerCode();
+   profile.friends=Array.isArray(saved.friends)?saved.friends
+    .map(friend=>({code:normalizeFriendCode(friend.code),name:cleanUsername(friend.name)||friendDisplayName(normalizeFriendCode(friend.code))}))
+    .filter(friend=>/^A[0-9]{2,6}$/.test(friend.code)&&friend.code!==profile.playerCode)
+    .filter((friend,index,array)=>array.findIndex(item=>item.code===friend.code)===index):[];
+  }else{
+   profile.favorite=validFavorite(profile.favorite);
+   profile.playerCode=createPlayerCode();
+   profile.friends=[];
+  }
+  if(!profile.playerCode)profile.playerCode=createPlayerCode();
+ }
+ function setSaving(){
+  saveState?.classList.add('saving');
+  if(saveState)saveState.textContent='GUARDANDO';
+  clearTimeout(savePulse);
+  savePulse=setTimeout(()=>{
+   saveState?.classList.remove('saving');
+   if(saveState)saveState.textContent='GUARDADO';
+  },340);
+ }
+ function saveProfile(){
+  profile.username=cleanUsername(profile.username)||'JUGADOR';
+  profile.favorite=validFavorite(profile.favorite);
+  profile.wins=Math.max(0,Math.floor(Number(profile.wins)||0));
+  profile.nameFont=FONT_STYLES[profile.nameFont]?profile.nameFont:'pixel';
+  profile.nameColor=/^#[0-9a-f]{6}$/i.test(profile.nameColor||'')?profile.nameColor:'#63d9ff';
+  profile.playerCode=/^A[0-9]{2,6}$/.test(profile.playerCode||'')?profile.playerCode:createPlayerCode();
+  profile.friends=Array.isArray(profile.friends)?profile.friends:[];
+  storageSet(PROFILE_KEY,JSON.stringify(profile));
+  setSaving();
+  updateButtonName();
+ }
+ function applyNameStyle(){
+  const style=FONT_STYLES[profile.nameFont]||FONT_STYLES.pixel;
+  const name=profile.username||'JUGADOR';
+  profileMenu.style.setProperty('--profile-name-color',profile.nameColor);
+  if(namePreview){namePreview.textContent=name;namePreview.style.fontFamily=style.css}
+  if(usernameInput){usernameInput.style.fontFamily=style.css;usernameInput.style.color=profile.nameColor}
+  if(profileButtonName){profileButtonName.style.fontFamily=style.css;profileButtonName.style.color=profile.nameColor}
+  if(nameFontSelect)nameFontSelect.value=profile.nameFont;
+  if(nameColorInput)nameColorInput.value=profile.nameColor;
+  [...(colorPresets?.children||[])].forEach(btn=>btn.classList.toggle('selected',btn.dataset.color.toLowerCase()===profile.nameColor.toLowerCase()));
+ }
+ function updateButtonName(){
+  if(profileButtonName)profileButtonName.textContent=profile.username||'PERFIL';
+  applyNameStyle();
+ }
+ function drawFavorite(){
+  const fighter=fighters.find(f=>f.id===profile.favorite)||fighters[0];
+  if(!fighter)return;
+  favoriteRole.textContent=fighter.name+' · '+fighter.role.toUpperCase();
+  if(typeof drawSelectionPortraitCanvas==='function'){
+   drawSelectionPortraitCanvas(favoriteCanvas,fighter.id,'classic');
+  }else if(typeof drawPortraitCanvas==='function'){
+   drawPortraitCanvas(favoriteCanvas,fighter.id,'classic');
+  }
+ }
+ function getRankData(){
+  const raw=storageGet(RANK_KEY);
+  if(raw===null)return{name:'N/A',points:null};
+  const points=Math.max(0,Number(raw)||0);
+  const rank=rankTable.find(r=>points>=r.min&&points<=r.max)||rankTable[rankTable.length-1];
+  return{name:rank.name,points,tone:rank.tone};
+ }
+ function countSavedArray(key){
+  const value=safeParse(storageGet(key)||'[]',[]);
+  return Array.isArray(value)?value.length:0;
+ }
+ function renderFriends(){
+  playerCodeEl.textContent=profile.playerCode||'A00000';
+  friendsTotal.textContent=profile.friends.length+' '+(profile.friends.length===1?'AMIGO':'AMIGOS');
+  if(!profile.friends.length){
+   const empty=document.createElement('div');
+   empty.className='profile-friends-empty';
+   empty.textContent='TODAVÍA NO HAS AÑADIDO AMIGOS · COMPARTE TU CÓDIGO';
+   friendsList.replaceChildren(empty);
+   return;
+  }
+  friendsList.replaceChildren(...profile.friends.map(friend=>{
+   const online=friendOnline(friend.code);
+   const card=document.createElement('article');card.className='profile-friend-card';
+   const avatar=document.createElement('div');avatar.className='profile-friend-avatar';avatar.textContent=friend.code.slice(-2);
+   const copy=document.createElement('div');copy.className='profile-friend-copy';
+   const name=document.createElement('b');name.textContent=friend.name||friendDisplayName(friend.code);
+   const code=document.createElement('small');code.textContent=friend.code;
+   const status=document.createElement('div');status.className='profile-friend-status '+(online?'online':'offline');
+   status.textContent=online?'EN LÍNEA':'DESCONECTADO';
+   copy.append(name,code,status);
+   const remove=document.createElement('button');remove.type='button';remove.className='profile-remove-friend';
+   remove.dataset.code=friend.code;remove.setAttribute('aria-label','Eliminar '+friend.code);remove.textContent='×';
+   card.append(avatar,copy,remove);return card;
+  }));
+ }
+ function addFriendByCode(){
+  const code=normalizeFriendCode(friendCodeInput.value);
+  friendCodeInput.value=code;
+  if(!/^A[0-9]{2,6}$/.test(code)){
+   setFriendMessage('CÓDIGO INVÁLIDO · USA A + NÚMEROS','error');return;
+  }
+  if(code===profile.playerCode){
+   setFriendMessage('NO PUEDES AÑADIR TU PROPIO CÓDIGO','error');return;
+  }
+  if(profile.friends.some(friend=>friend.code===code)){
+   setFriendMessage('ESE JUGADOR YA ESTÁ EN TU LISTA','error');return;
+  }
+  profile.friends.push({code,name:friendDisplayName(code)});
+  friendCodeInput.value='';
+  saveProfile();renderFriends();
+  setFriendMessage('AMIGO AÑADIDO CORRECTAMENTE','success');
+ }
+ function renderInventory(){
+  const fighterCount=fighters.length;
+  const skinCount=fighters.reduce((total,f)=>total+(typeof skinsFor==='function'?skinsFor(f.id).length:1),0);
+  const emoteCount=countSavedArray('pixelClashEquippedEmotes');
+  const replayCount=countSavedArray('pixelClashReplayGalleryV3');
+  const items=[
+   {value:fighterCount,label:'LUCHADORES',detail:'PERSONAJES DISPONIBLES'},
+   {value:skinCount,label:'SKINS',detail:'VARIANTES EN LA COLECCIÓN'},
+   {value:emoteCount,label:'EMOTES',detail:'EQUIPADOS EN TU DECK'},
+   {value:replayCount,label:'REPETICIONES',detail:'GUARDADAS EN EL DISPOSITIVO'}
+  ];
+  inventoryGrid.replaceChildren(...items.map(item=>{
+   const card=document.createElement('article');card.className='profile-inventory-item';
+   const value=document.createElement('b');value.textContent=String(item.value);
+   const label=document.createElement('span');label.textContent=item.label;
+   const detail=document.createElement('span');detail.textContent=item.detail;
+   card.append(value,label,detail);return card;
+  }));
+  inventoryTotal.textContent=(fighterCount+skinCount+emoteCount+replayCount)+' OBJETOS';
+ }
+ function refreshProfile(){
+  usernameInput.value=profile.username;
+  favoriteSelect.value=profile.favorite;
+  winsEl.textContent=String(profile.wins);
+  const ranked=getRankData();
+  rankEl.textContent=ranked.name;
+  rankPointsEl.textContent=ranked.points===null?'SIN PARTIDAS RANKED':ranked.points+' PUNTOS RANKED';
+  rankCard.className='profile-stat-card profile-rank-stat'+(ranked.tone?' rank-card-tone-'+ranked.tone:'');
+  applyNameStyle();
+  drawFavorite();
+  renderInventory();
+  renderFriends();
+  updateButtonName();
+ }
+ function openProfile(){
+  loadProfile();
+  refreshProfile();
+  document.getElementById('home')?.classList.add('hidden');
+  profileMenu.classList.remove('hidden');
+ }
+ function closeProfile(){
+  saveProfile();
+  profileMenu.classList.add('hidden');
+  document.getElementById('home')?.classList.remove('hidden');
+ }
+
+ favoriteSelect.replaceChildren(...fighters.map(f=>{
+  const option=document.createElement('option');
+  option.value=f.id;option.textContent=f.name;return option;
+ }));
+ nameFontSelect.replaceChildren(...Object.entries(FONT_STYLES).map(([value,data])=>{
+  const option=document.createElement('option');option.value=value;option.textContent=data.label;return option;
+ }));
+ colorPresets.replaceChildren(...NAME_COLORS.map(color=>{
+  const button=document.createElement('button');button.type='button';button.className='profile-color-preset';
+  button.dataset.color=color;button.style.setProperty('--preset-color',color);button.setAttribute('aria-label','Usar color '+color);
+  return button;
+ }));
+
+ loadProfile();
+ refreshProfile();
+
+ profileButton?.addEventListener('click',openProfile);
+ profileBack?.addEventListener('click',closeProfile);
+ usernameInput?.addEventListener('input',()=>{
+  profile.username=cleanUsername(usernameInput.value);
+  usernameInput.value=profile.username;
+  applyNameStyle();
+  saveProfile();
+ });
+ usernameInput?.addEventListener('keydown',e=>{
+  if(e.key==='Enter')usernameInput.blur();
+ });
+ favoriteSelect?.addEventListener('change',()=>{
+  profile.favorite=validFavorite(favoriteSelect.value);
+  drawFavorite();
+  saveProfile();
+ });
+ nameFontSelect?.addEventListener('change',()=>{
+  profile.nameFont=FONT_STYLES[nameFontSelect.value]?nameFontSelect.value:'pixel';
+  applyNameStyle();saveProfile();
+ });
+ nameColorInput?.addEventListener('input',()=>{
+  profile.nameColor=/^#[0-9a-f]{6}$/i.test(nameColorInput.value)?nameColorInput.value:'#63d9ff';
+  applyNameStyle();saveProfile();
+ });
+ colorPresets?.addEventListener('click',event=>{
+  const button=event.target.closest('.profile-color-preset');if(!button)return;
+  profile.nameColor=button.dataset.color;applyNameStyle();saveProfile();
+ });
+ copyCodeBtn?.addEventListener('click',async()=>{
+  const code=profile.playerCode;
+  try{
+   await navigator.clipboard.writeText(code);
+   setFriendMessage('CÓDIGO COPIADO: '+code,'success');
+  }catch(_){
+   const area=document.createElement('textarea');area.value=code;document.body.appendChild(area);area.select();
+   try{document.execCommand('copy');setFriendMessage('CÓDIGO COPIADO: '+code,'success')}
+   catch(__){setFriendMessage('TU CÓDIGO ES '+code,'')}
+   area.remove();
+  }
+ });
+ addFriendBtn?.addEventListener('click',addFriendByCode);
+ friendCodeInput?.addEventListener('input',()=>{
+  const normalized=normalizeFriendCode(friendCodeInput.value);
+  if(friendCodeInput.value!==normalized)friendCodeInput.value=normalized;
+ });
+ friendCodeInput?.addEventListener('keydown',event=>{
+  if(event.key==='Enter')addFriendByCode();
+ });
+ friendsList?.addEventListener('click',event=>{
+  const button=event.target.closest('.profile-remove-friend');if(!button)return;
+  profile.friends=profile.friends.filter(friend=>friend.code!==button.dataset.code);
+  saveProfile();renderFriends();setFriendMessage('AMIGO ELIMINADO','');
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!profileMenu.classList.contains('hidden'))closeProfile();
+ });
+ setInterval(()=>{
+  if(!profileMenu.classList.contains('hidden'))renderFriends();
+ },30000);
+
+ // Guarda las victorias del dueño del perfil (Jugador 1).
+ if(typeof showVictory==='function'){
+  const profileOriginalShowVictory=showVictory;
+  showVictory=function(winner){
+   const alreadyEnded=typeof state!=='undefined'&&state==='end';
+   profileOriginalShowVictory(winner);
+   if(!alreadyEnded&&winner?.num===1){
+    loadProfile();
+    profile.wins=Math.max(0,(Number(profile.wins)||0)+1);
+    storageSet(PROFILE_KEY,JSON.stringify(profile));
+    winsEl.textContent=String(profile.wins);
+    updateButtonName();
+   }
+  };
+ }
+})();
+</script>
+
+
+<section id="rankedLeaderboardMenu" class="screen hidden" aria-label="Clasificación Ranked">
+  <div class="ranked-leaderboard-panel">
+    <button id="rankedLeaderboardBack" class="pc-back-arrow" type="button" aria-label="Regresar">←</button>
+    <div class="ranked-leaderboard-head">
+      <div>
+        <small>PIXEL CLASH RANKED</small>
+        <h2>¿QUIÉNES SON LOS TOP?</h2>
+        <p>LOS JUGADORES SUBEN Y BAJAN SEGÚN SUS PARTIDAS.</p>
+      </div>
+      <div id="rankedLeaderboardSeason">TEMPORADA ACTUAL</div>
+    </div>
+    <div class="ranked-hall-banner">
+      <span>SALÓN DE LA GLORIA</span>
+      <b>LOS MEJORES DE PIXEL CLASH</b>
+      <i>ALCANZA LA CIMA Y HAZ QUE TU NOMBRE BRILLE AQUÍ</i>
+    </div>
+    <div id="rankedLeaderboardPodium" class="ranked-leaderboard-podium"></div>
+    <div class="ranked-leaderboard-tabs">
+      <button class="active" data-filter="all" type="button">TODOS</button>
+      <button data-filter="friends" type="button">AMIGOS</button>
+      <button data-filter="bots" type="button">RIVALES</button>
+    </div>
+    <div class="ranked-leaderboard-labels"><span>#</span><span>JUGADOR</span><span>RANGO</span><span>PUNTOS</span></div>
+    <div id="rankedLeaderboardList" class="ranked-leaderboard-list"></div>
+  </div>
+</section>
+
+<section id="publicProfileMenu" class="screen hidden" aria-label="Perfil público">
+  <div class="public-profile-panel">
+    <button id="publicProfileBack" class="pc-back-arrow" type="button" aria-label="Regresar">←</button>
+    <div class="public-profile-banner">
+      <div class="public-profile-avatar"><canvas id="publicProfileCanvas" width="220" height="220"></canvas><span id="publicProfileOnlineDot"></span></div>
+      <div class="public-profile-main-copy">
+        <small>PERFIL PÚBLICO</small>
+        <h2 id="publicProfileUsername">JUGADOR</h2>
+        <div id="publicProfileCode">A00000</div>
+      </div>
+      <div id="publicProfileRankStage" class="public-profile-rank-stage">
+        <span class="public-rank-orbit orbit-a"></span>
+        <span class="public-rank-orbit orbit-b"></span>
+        <span class="public-rank-orbit orbit-c"></span>
+        <div id="publicProfileRankBadge" class="public-profile-rank-badge"></div>
+        <div id="publicProfilePrestigeLabel" class="public-profile-prestige-label">RANGO COMPETITIVO</div>
+      </div>
+    </div>
+    <div class="public-profile-grid">
+      <article><small>RANGO</small><strong id="publicProfileRank">N/A</strong><span id="publicProfilePoints">0 PUNTOS</span></article>
+      <article><small>PARTIDAS GANADAS</small><strong id="publicProfileWins">0</strong><span>VICTORIAS TOTALES</span></article>
+      <article><small>PERSONAJE FAVORITO</small><strong id="publicProfileFavorite">NINGUNO</strong><span id="publicProfileRole">SIN SELECCIONAR</span></article>
+      <article><small>ESTADO</small><strong id="publicProfileStatus">DESCONECTADO</strong><span id="publicProfileType">JUGADOR</span></article>
+    </div>
+    <div class="public-profile-inventory">
+      <div><small>INVENTARIO PÚBLICO</small><h3>COLECCIÓN</h3></div>
+      <div id="publicProfileInventory" class="public-profile-inventory-grid"></div>
+    </div>
+  </div>
+</section>
+
+
+<style id="ranked-leaderboard-public-profile-style">
+.ranked-top-zone{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0 2px;padding:14px 15px;
+ border:2px solid #bfaeff;border-radius:15px;
+ background:linear-gradient(145deg,rgba(123,76,215,.34),rgba(12,22,59,.8));
+ box-shadow:0 6px 0 #311767,inset 0 1px 0 #ffffff3d
+}
+.ranked-top-zone small,.ranked-top-zone span{display:block;font:6px/1.5 'Press Start 2P';color:#c8dfff}
+.ranked-top-zone strong{display:block;margin:7px 0;color:#fff16b;font:10px 'Press Start 2P';text-shadow:0 2px 0 #72401a}
+#rankedOpenLeaderboard,.ranked-leaderboard-tabs button{
+ padding:10px 12px;border:3px solid #12192a;border-radius:11px;background:linear-gradient(#fff47b,#efaa2c);
+ color:#151515;font:7px 'Press Start 2P';box-shadow:0 5px 0 #925518;pointer-events:auto!important
+}
+#rankedOpenLeaderboard:hover,.ranked-leaderboard-tabs button:hover{transform:translateY(-2px);filter:brightness(1.1)}
+#rankedLeaderboardMenu,#publicProfileMenu{
+ z-index:10150;padding:20px;overflow:auto;background:
+ radial-gradient(circle at 18% 20%,#ffffff 0 1px,transparent 2px),
+ radial-gradient(circle at 78% 22%,#7aefff 0 2px,transparent 3px),
+ linear-gradient(145deg,#7bbcff,#3d5ec5 54%,#24135c)
+}
+.ranked-leaderboard-panel,.public-profile-panel{
+ position:relative;width:min(980px,95vw);margin:auto;padding:28px;border:4px solid #fff;border-radius:27px;
+ background:linear-gradient(155deg,#173b78,#081b42 72%);box-shadow:0 18px 0 #17356b,0 25px 0 #07152f,0 36px 70px #00102f99;color:#fff
+}
+.ranked-leaderboard-head{display:flex;justify-content:space-between;gap:20px;padding:3px 10px 22px 70px}
+.ranked-leaderboard-head small{color:#9ddaff;font:7px 'Press Start 2P'}
+.ranked-leaderboard-head h2{margin:10px 0;color:#fff36d;font:clamp(18px,3vw,30px) 'Press Start 2P';text-shadow:0 4px 0 #6d2a83}
+.ranked-leaderboard-head p{margin:0;color:#cbe8ff;font:7px/1.6 'Press Start 2P'}
+#rankedLeaderboardSeason{align-self:center;padding:11px;border:2px solid #fff;border-radius:999px;background:#703fc0;font:7px 'Press Start 2P'}
+.ranked-leaderboard-tabs{display:flex;gap:8px;margin-bottom:12px}
+.ranked-leaderboard-tabs button{background:linear-gradient(#73bfff,#2860b5);color:#fff;box-shadow:0 5px 0 #123c7b}
+.ranked-leaderboard-tabs button.active{background:linear-gradient(#fff177,#f0a52a);color:#191919;box-shadow:0 5px 0 #8d5316}
+.ranked-leaderboard-labels,.ranked-leaderboard-row{
+ display:grid;grid-template-columns:52px minmax(0,1.5fr) minmax(150px,.8fr) 110px;gap:10px;align-items:center
+}
+.ranked-leaderboard-labels{padding:9px 14px;color:#8fcfff;font:6px 'Press Start 2P'}
+.ranked-leaderboard-list{display:grid;gap:9px}
+.ranked-leaderboard-row{
+ position:relative;padding:11px 14px;border:2px solid #6aa6db;border-radius:14px;
+ background:linear-gradient(145deg,#245b99,#0c2a5d);box-shadow:0 5px 0 #071d42;transition:.15s;cursor:pointer
+}
+.ranked-leaderboard-row:hover{transform:translateY(-3px) scale(1.01);border-color:#fff;box-shadow:0 8px 0 #071d42,0 0 22px #75d9ff88}
+.ranked-leaderboard-row.top-1{border-color:#fff292;background:linear-gradient(145deg,#8b5f19,#31215d);box-shadow:0 5px 0 #5c3b0e,0 0 25px #ffe66b77}
+.ranked-leaderboard-row.top-2{border-color:#dcecff}.ranked-leaderboard-row.top-3{border-color:#efa96a}
+.leaderboard-position{font:13px 'Press Start 2P';color:#fff36d;text-align:center}
+.leaderboard-player{display:flex;align-items:center;gap:11px;min-width:0}
+.leaderboard-avatar{width:44px;height:44px;border:3px solid #fff;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#69d7ff,#7046ca);font:7px 'Press Start 2P'}
+.leaderboard-copy{min-width:0}.leaderboard-copy b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:8px 'Press Start 2P'}
+.leaderboard-copy span{display:block;margin-top:6px;color:#b7dbf4;font:6px 'Press Start 2P'}
+.leaderboard-rank{font:7px/1.45 'Press Start 2P';color:#fff}.leaderboard-points{text-align:right;color:#ffe972;font:9px 'Press Start 2P'}
+.leaderboard-empty{padding:25px;border:2px dashed #77aad2;border-radius:14px;text-align:center;color:#b9dcf4;font:7px/1.7 'Press Start 2P'}
+.public-profile-banner{display:grid;grid-template-columns:190px minmax(0,1fr) 150px;gap:22px;align-items:center;padding:16px 10px 24px 70px}
+.public-profile-avatar{position:relative;width:170px;height:170px;border:4px solid #fff;border-radius:25px;background:radial-gradient(circle,#93eaff,#2865bb);box-shadow:0 8px 0 #112f66,0 0 28px #69dfff99;overflow:hidden}
+#publicProfileCanvas{width:100%;height:100%;image-rendering:pixelated}
+#publicProfileOnlineDot{position:absolute;right:10px;bottom:10px;width:22px;height:22px;border:4px solid #fff;border-radius:50%;background:#8396a6}
+#publicProfileOnlineDot.online{background:#61ff9b;box-shadow:0 0 15px #61ff9b}
+.public-profile-main-copy small{color:#9bdcff;font:7px 'Press Start 2P'}
+.public-profile-main-copy h2{margin:13px 0 10px;font:clamp(20px,4vw,38px) 'Press Start 2P';color:#fff;text-shadow:0 4px 0 #4b268a}
+#publicProfileCode{color:#ffe66d;font:9px 'Press Start 2P'}
+.public-profile-rank-badge{width:130px;height:130px;margin:auto;filter:drop-shadow(0 9px 7px #0008)}
+.public-profile-rank-badge svg{width:100%;height:100%}
+.public-profile-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.public-profile-grid article{min-height:125px;padding:15px;border:2px solid #80bfe8;border-radius:16px;background:linear-gradient(145deg,#23609f,#0c2d61);box-shadow:0 6px 0 #071e45}
+.public-profile-grid small,.public-profile-inventory small{display:block;color:#9ed8f7;font:6px 'Press Start 2P'}
+.public-profile-grid strong{display:block;margin:16px 0 10px;color:#fff36e;font:clamp(12px,2vw,19px) 'Press Start 2P';line-height:1.35}
+.public-profile-grid span{color:#d7ecfa;font:6px/1.5 'Press Start 2P'}
+.public-profile-inventory{margin-top:18px;padding:18px;border:2px solid #76b6e0;border-radius:17px;background:#061a3d99}
+.public-profile-inventory h3{margin:7px 0 15px;font:16px 'Press Start 2P'}
+.public-profile-inventory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.public-profile-item{padding:13px;border:2px solid #679fd0;border-radius:12px;background:#194d88;text-align:center}
+.public-profile-item b{display:block;margin-bottom:8px;color:#fff36e;font:17px 'Press Start 2P'}
+.public-profile-item span{color:#d2eaff;font:6px 'Press Start 2P'}
+@media(max-width:760px){
+ .ranked-leaderboard-head{display:block}.ranked-leaderboard-labels,.ranked-leaderboard-row{grid-template-columns:40px minmax(0,1fr) 90px}.ranked-leaderboard-labels span:nth-child(3),.leaderboard-rank{display:none}
+ .public-profile-banner{grid-template-columns:120px 1fr;padding-left:58px}.public-profile-avatar{width:115px;height:115px}.public-profile-rank-badge{display:none}
+ .public-profile-grid{grid-template-columns:repeat(2,1fr)}.public-profile-inventory-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+
+<script id="ranked-leaderboard-public-profile-script">
+(()=>{
+ const LADDER_KEY='pixelClashRankedLadderV1';
+ const PROFILE_KEY='pixelClashProfileV1';
+ const POINTS_KEY='pixelClashRankedPointsV1';
+ const botNames=['SleepyJoezzz','NoriMaster67','PixelWolf','DKMain_44','KirboFan','ShadowFox82','ClashKnight','RetroNova','SansEnjoyer','SteveMain','LavaRunner','BlueCloud','NoScopePepino','BoxerGT','HogRiderXD','AaronNalgon','EpicSimi','ROB_Unit7','ShrekSwamp','NovaKid','DIVINE_VOID','AstralEmperor','GalaxyGod_777','CelestialFrame','NovaDeity','COSMIC_ZERO'];
+ const favoritePool=['thomas','steve','kirby','gamewatch','link','boxer','plumber','drmario','venom','simi','monk','slime','spongebob','tung','hog','cosmo','donkeykong','shrek','sans','rob'];
+ const leaderboardMenu=document.getElementById('rankedLeaderboardMenu');
+ const leaderboardList=document.getElementById('rankedLeaderboardList');
+ const leaderboardPodium=document.getElementById('rankedLeaderboardPodium');
+ const leaderboardSeason=document.getElementById('rankedLeaderboardSeason');
+ const leaderboardBack=document.getElementById('rankedLeaderboardBack');
+ const openLeaderboard=document.getElementById('rankedOpenLeaderboard');
+ const publicMenu=document.getElementById('publicProfileMenu');
+ const publicBack=document.getElementById('publicProfileBack');
+ const tabs=[...document.querySelectorAll('.ranked-leaderboard-tabs button')];
+ let filter='all',returnScreen=null,currentPublic=null;
+
+ function readJSON(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(_){return fallback}}
+ function writeJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(_){}}
+ function hash(value){let h=2166136261;for(const ch of String(value)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+ function rankFor(points){
+  return typeof window.getPixelClashRank==='function'
+   ?window.getPixelClashRank(points)
+   :{name:'CARTÓN',tone:'cardboard',icon:'',i:0};
+ }
+ function profileData(){return readJSON(PROFILE_KEY,{username:'JUGADOR',playerCode:'A00000',favorite:'thomas',wins:0,friends:[]})}
+ function makeBot(name,index){
+  const h=hash(name);
+  const divine=index>=20;
+  return{
+   id:'bot:'+name,type:'bot',username:name,code:'B'+String((h%99999)+1).padStart(5,'0'),
+   points:divine?2350+(h%1050):120+(h%2200),
+   wins:25+(h%390),favorite:favoritePool[h%favoritePool.length],
+   online:(h%5)!==0,inventory:{fighters:8+(h%22),skins:5+(h%41),emotes:2+(h%8),replays:h%30}
+  };
+ }
+ function makeFriend(friend,index){
+  const h=hash(friend.code);
+  return{
+   id:'friend:'+friend.code,type:'friend',username:friend.name||('JUGADOR '+friend.code.slice(-3)),code:friend.code,
+   points:90+(h%2450),wins:5+(h%180),favorite:favoritePool[h%favoritePool.length],
+   online:((h+Math.floor(Date.now()/60000))%5)<2,
+   inventory:{fighters:5+(h%24),skins:3+(h%35),emotes:1+(h%8),replays:h%18}
+  };
+ }
+ function makeSelf(){
+  const p=profileData(),points=Math.max(0,Number(localStorage.getItem(POINTS_KEY))||0);
+  return{id:'self',type:'self',username:p.username||'JUGADOR',code:p.playerCode||'A00000',points,wins:Number(p.wins)||0,favorite:p.favorite||'thomas',online:true,
+   inventory:{fighters:fighters.length,skins:fighters.reduce((n,f)=>n+(typeof skinsFor==='function'?skinsFor(f.id).length:1),0),emotes:0,replays:0}};
+ }
+ function loadLadder(){
+  let saved=readJSON(LADDER_KEY,null);
+  if(!saved||!Array.isArray(saved.bots))saved={bots:botNames.map(makeBot),lastTick:Date.now()};
+  const byName=new Map(saved.bots.map(bot=>[bot.username,bot]));
+  saved.bots=botNames.map((name,index)=>Object.assign(makeBot(name,index),byName.get(name)||{}));
+  const elapsed=Math.max(0,Date.now()-(saved.lastTick||Date.now()));
+  const rounds=Math.min(8,Math.floor(elapsed/180000));
+  if(rounds>0){
+   for(let r=0;r<rounds;r++){
+    for(const bot of saved.bots){
+     const h=hash(bot.username+':'+r+':'+Math.floor(Date.now()/180000));
+     const won=(h%100)<58;
+     bot.points=Math.max(0,bot.points+(won?8+(h%18):-(5+(h%13))));
+     if(won)bot.wins=(bot.wins||0)+1;
+     bot.online=((h>>4)%5)!==0;
+    }
+   }
+   saved.lastTick=Date.now();
+  }
+  writeJSON(LADDER_KEY,saved);
+  return saved;
+ }
+ function allProfiles(){
+  const ladder=loadLadder(),p=profileData();
+  return [makeSelf(),...(Array.isArray(p.friends)?p.friends.map(makeFriend):[]),...ladder.bots]
+   .filter((entry,index,array)=>array.findIndex(x=>x.id===entry.id)===index);
+ }
+ function openLeaderboardMenu(){
+  returnScreen=[...document.querySelectorAll('.screen:not(.hidden),#rankedSearch:not(.hidden),#rankedMatchFound:not(.hidden)')].find(el=>el!==leaderboardMenu&&el!==publicMenu)||null;
+  returnScreen?.classList.add('hidden');
+  leaderboardMenu.classList.remove('hidden');renderLeaderboard();
+ }
+ function closeLeaderboard(){
+  leaderboardMenu.classList.add('hidden');
+  if(returnScreen)returnScreen.classList.remove('hidden');
+ }
+ function renderPodium(allSorted){
+  const top=allSorted.slice(0,3);
+  const visualOrder=[top[1],top[0],top[2]].filter(Boolean);
+  leaderboardPodium.replaceChildren(...visualOrder.map(entry=>{
+   const realPosition=allSorted.findIndex(item=>item.id===entry.id)+1;
+   const rank=rankFor(entry.points);
+   const card=document.createElement('article');
+   card.className='ranked-podium-card place-'+realPosition+' rank-tone-'+rank.tone+(entry.type==='self'?' is-self':'');
+   card.dataset.profileId=entry.id;
+   const crown=document.createElement('div');crown.className='ranked-podium-crown';crown.textContent=realPosition===1?'♛':'◆';
+   const avatar=document.createElement('div');avatar.className='ranked-podium-avatar';avatar.textContent=entry.username.slice(0,2).toUpperCase();
+   const pos=document.createElement('div');pos.className='ranked-podium-position';pos.textContent='TOP '+realPosition;
+   const name=document.createElement('b');name.className='ranked-podium-name';name.textContent=entry.username+(entry.type==='self'?' · TÚ':'');
+   const rankName=document.createElement('div');rankName.className='ranked-podium-rank';rankName.textContent=rank.name;
+   const points=document.createElement('strong');points.className='ranked-podium-points';points.textContent=entry.points+' PTS';
+   card.append(crown,avatar,pos,name,rankName,points);return card;
+  }));
+ }
+ function renderLeaderboard(){
+  const allSorted=allProfiles().sort((a,b)=>b.points-a.points);
+  renderPodium(allSorted);
+  const selfPosition=allSorted.findIndex(entry=>entry.type==='self')+1;
+  leaderboardSeason.textContent=selfPosition>0?'TU POSICIÓN\n#'+selfPosition:'TEMPORADA ACTUAL';
+  const entries=allSorted.filter(p=>filter==='all'||(filter==='friends'&&(p.type==='friend'||p.type==='self'))||(filter==='bots'&&p.type==='bot'));
+  if(!entries.length){const e=document.createElement('div');e.className='leaderboard-empty';e.textContent='NO HAY JUGADORES EN ESTA CATEGORÍA';leaderboardList.replaceChildren(e);return}
+  leaderboardList.replaceChildren(...entries.map((entry,index)=>{
+   const rank=rankFor(entry.points),row=document.createElement('article');row.className='ranked-leaderboard-row'+(index<3?' top-'+(index+1):'')+' rank-tone-'+rank.tone+(entry.type==='self'?' is-self':'');row.dataset.profileId=entry.id;
+   const pos=document.createElement('div');pos.className='leaderboard-position';pos.textContent='#'+(index+1);
+   const player=document.createElement('div');player.className='leaderboard-player';
+   const avatar=document.createElement('div');avatar.className='leaderboard-avatar';avatar.textContent=entry.username.slice(0,2).toUpperCase();
+   const copy=document.createElement('div');copy.className='leaderboard-copy';
+   const name=document.createElement('b');name.textContent=entry.username+(entry.type==='self'?' · TÚ':entry.type==='friend'?' · AMIGO':'');
+   const code=document.createElement('span');code.textContent=entry.code+' · '+(entry.online?'EN LÍNEA':'DESCONECTADO');copy.append(name,code);player.append(avatar,copy);
+   const rankEl=document.createElement('div');rankEl.className='leaderboard-rank';
+   const rankMini=document.createElement('span');rankMini.className='leaderboard-rank-mini rank-tone-'+rank.tone;rankMini.innerHTML=rank.icon||'';
+   const rankName=document.createElement('span');rankName.className='leaderboard-rank-name';rankName.textContent=rank.name;
+   rankEl.append(rankMini,rankName);
+   const points=document.createElement('div');points.className='leaderboard-points';points.textContent=entry.points;
+   row.append(pos,player,rankEl,points);return row;
+  }));
+ }
+ function openPublicProfile(entry){
+  currentPublic=entry;leaderboardMenu.classList.add('hidden');publicMenu.classList.remove('hidden');
+  const rank=rankFor(entry.points),fighter=fighters.find(f=>f.id===entry.favorite)||fighters[0];
+  publicMenu.dataset.rankTone=rank.tone;
+  publicMenu.classList.toggle('public-profile-high-rank',(rank.i||0)>=6);
+  const prestigeNames={
+   diamond:'PRESTIGIO DIAMANTE',elite:'ÉLITE COMPETITIVA',master:'MAESTRO RANKED',
+   legendary:'LEYENDA RANKED',galactic:'PRESTIGIO MÁXIMO · DIVINO'
+  };
+  document.getElementById('publicProfilePrestigeLabel').textContent=prestigeNames[rank.tone]||'RANGO COMPETITIVO';
+  document.getElementById('publicProfileUsername').textContent=entry.username;
+  document.getElementById('publicProfileCode').textContent=entry.code;
+  document.getElementById('publicProfileRank').textContent=rank.name;
+  document.getElementById('publicProfilePoints').textContent=entry.points+' PUNTOS';
+  document.getElementById('publicProfileWins').textContent=entry.wins||0;
+  document.getElementById('publicProfileFavorite').textContent=fighter?.name||'NINGUNO';
+  document.getElementById('publicProfileRole').textContent=fighter?.role?.toUpperCase()||'SIN CLASE';
+  document.getElementById('publicProfileStatus').textContent=entry.online?'EN LÍNEA':'DESCONECTADO';
+  document.getElementById('publicProfileType').textContent=entry.type==='bot'?'RIVAL RANKED':entry.type==='friend'?'AMIGO':'TU PERFIL';
+  document.getElementById('publicProfileOnlineDot').classList.toggle('online',entry.online);
+  const badge=document.getElementById('publicProfileRankBadge');badge.className='public-profile-rank-badge rank-tone-'+rank.tone;badge.innerHTML=rank.icon||'';
+  const canvas=document.getElementById('publicProfileCanvas');
+  if(typeof drawSelectionPortraitCanvas==='function')drawSelectionPortraitCanvas(canvas,fighter?.id||fighters[0].id,'classic');
+  const inv=entry.inventory||{fighters:0,skins:0,emotes:0,replays:0};
+  const items=[['LUCHADORES',inv.fighters],['SKINS',inv.skins],['EMOTES',inv.emotes],['REPETICIONES',inv.replays]];
+  const grid=document.getElementById('publicProfileInventory');
+  grid.replaceChildren(...items.map(([label,value])=>{const card=document.createElement('div');card.className='public-profile-item';card.innerHTML='<b>'+value+'</b><span>'+label+'</span>';return card}));
+ }
+ function closePublic(){
+  publicMenu.classList.add('hidden');leaderboardMenu.classList.remove('hidden');renderLeaderboard();
+ }
+ function pickOpponent(){
+  const self=makeSelf(),candidates=allProfiles().filter(p=>p.type!=='self');
+  candidates.sort((a,b)=>Math.abs(a.points-self.points)-Math.abs(b.points-self.points));
+  const pool=candidates.slice(0,Math.min(8,candidates.length));
+  const selected=pool[Math.floor(Math.random()*pool.length)]||candidates[0];
+  return selected?{...selected}:null;
+ }
+ window.pickPixelClashRankedOpponent=pickOpponent;
+ window.openPixelClashPublicProfile=id=>{const entry=allProfiles().find(p=>p.id===id||p.code===id||p.username===id);if(entry){returnScreen=document.getElementById('profileMenu');returnScreen?.classList.add('hidden');openPublicProfile(entry)}};
+
+ openLeaderboard?.addEventListener('click',openLeaderboardMenu);
+ leaderboardBack?.addEventListener('click',closeLeaderboard);
+ tabs.forEach(tab=>tab.addEventListener('click',()=>{tabs.forEach(t=>t.classList.remove('active'));tab.classList.add('active');filter=tab.dataset.filter;renderLeaderboard()}));
+ const openRankedProfileFromCard=event=>{
+  const card=event.target.closest('[data-profile-id]');if(!card)return;
+  const entry=allProfiles().find(p=>p.id===card.dataset.profileId);if(entry)openPublicProfile(entry);
+ };
+ leaderboardList?.addEventListener('click',openRankedProfileFromCard);
+ leaderboardPodium?.addEventListener('click',openRankedProfileFromCard);
+ publicBack?.addEventListener('click',closePublic);
+
+ document.getElementById('profileFriendsList')?.addEventListener('click',event=>{
+  if(event.target.closest('.profile-remove-friend'))return;
+  const card=event.target.closest('.profile-friend-card');if(!card)return;
+  const code=card.querySelector('.profile-friend-copy small')?.textContent;
+  const entry=allProfiles().find(p=>p.code===code);if(entry){returnScreen=document.getElementById('profileMenu');returnScreen.classList.add('hidden');openPublicProfile(entry)}
+ });
+
+ const previousShowVictory=showVictory;
+ showVictory=function(winner){
+  const ranked=!!window.rankedMatchActive;
+  const opponentProfile=window.rankedOpponentProfile?{...window.rankedOpponentProfile}:null;
+  previousShowVictory(winner);
+  if(!ranked||!opponentProfile)return;
+  const ladder=loadLadder();
+  const bot=ladder.bots.find(b=>b.username===opponentProfile.username);
+  if(bot){
+   const opponentWon=winner?.num===2;
+   const change=opponentWon?18+Math.floor(Math.random()*18):-(7+Math.floor(Math.random()*12));
+   bot.points=Math.max(0,(bot.points||0)+change);
+   if(opponentWon)bot.wins=(bot.wins||0)+1;
+   bot.online=true;ladder.lastTick=Date.now();writeJSON(LADDER_KEY,ladder);
+  }
+ };
+
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape')return;
+  if(!publicMenu.classList.contains('hidden'))closePublic();
+  else if(!leaderboardMenu.classList.contains('hidden'))closeLeaderboard();
+ });
+})();
+</script>
+
+
+<style id="ranked-top-glory-prestige-style">
+/* Acceso del Top debajo de Ranked en el menú principal. */
+#home .home-actions{
+  grid-template-areas:'local online' 'battle ranked' 'top top' 'emotes emotes'!important;
+}
+#home .ranked-top-home-card{
+  grid-area:top;
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:70px;
+  margin:-1px 34px 2px!important;
+  padding:11px 62px 11px 18px!important;
+  border:4px solid #111!important;
+  border-radius:16px!important;
+  overflow:hidden;
+  text-align:left;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.28),transparent 31%),
+    linear-gradient(100deg,#281064 0%,#6c2bc4 34%,#1679bb 68%,#d58b26 100%)!important;
+  box-shadow:6px 7px 0 #111,10px 12px 0 rgba(72,28,135,.28),0 0 24px #8b52ff55!important;
+  transition:transform .15s,filter .15s,box-shadow .15s;
+  isolation:isolate
+}
+#home .ranked-top-home-card::before{
+  content:'';
+  position:absolute;
+  inset:-110%;
+  z-index:-1;
+  background:conic-gradient(transparent,#ffffff32,transparent 16%,#74edff38,transparent 35%,#ffe36b38,transparent 56%);
+  animation:homeTopAura 9s linear infinite
+}
+#home .ranked-top-home-card::after{
+  content:'TOP GLOBAL';
+  position:absolute;
+  right:70px;
+  bottom:8px;
+  color:#ffffff20;
+  font:14px 'Press Start 2P';
+  transform:rotate(-5deg)
+}
+#home .ranked-top-home-card:hover{
+  transform:translateY(-5px) scale(1.018)!important;
+  filter:brightness(1.13);
+  box-shadow:7px 12px 0 #111,12px 18px 0 rgba(72,28,135,.32),0 0 34px #7deeff99!important
+}
+.ranked-top-home-icon{
+  position:relative;
+  flex:0 0 48px;
+  width:48px;
+  height:48px;
+  margin-right:14px;
+  display:grid;
+  place-items:center;
+  clip-path:polygon(50% 0,62% 22%,88% 14%,78% 42%,100% 55%,70% 65%,68% 96%,50% 76%,32% 96%,30% 65%,0 55%,22% 42%,12% 14%,38% 22%);
+  background:linear-gradient(#fff8a1,#f5a826 65%,#c56c12);
+  filter:drop-shadow(0 4px 0 #111) drop-shadow(0 0 10px #ffe66b)
+}
+.ranked-top-home-icon i{
+  color:#331559;
+  font:15px 'Press Start 2P';
+  font-style:normal;
+  text-shadow:0 1px 0 #fff
+}
+#home .ranked-top-home-card .mode-copy b{
+  color:#fff;
+  font-size:clamp(10px,1.4vw,15px);
+  text-shadow:0 3px 0 #391360,0 0 12px #a9f2ff
+}
+#home .ranked-top-home-card .mode-copy small{
+  color:#d8eeff;
+  font-size:6px
+}
+.ranked-top-home-arrow{
+  position:absolute;
+  right:21px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#fff16d;
+  font:bold 34px Arial;
+  text-shadow:0 3px 0 #6b3e11
+}
+
+/* Fondo y panel del Salón de la Gloria. */
+#rankedLeaderboardMenu{
+  background:
+    radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 15%,#8df4ff 0 2px,transparent 3px),
+    radial-gradient(circle at 68% 78%,#ffe989 0 1px,transparent 2px),
+    radial-gradient(circle at 24% 76%,#d593ff 0 2px,transparent 3px),
+    radial-gradient(ellipse at 50% 34%,#4b2495 0%,#12275e 45%,#030918 82%)!important;
+  background-size:110px 110px,170px 170px,135px 135px,205px 205px,100% 100%!important;
+  animation:leaderboardUniverse 18s linear infinite
+}
+#rankedLeaderboardMenu::before{
+  content:'';
+  position:fixed;
+  inset:-45%;
+  pointer-events:none;
+  background:conic-gradient(from 20deg,transparent,#62efff20,transparent 16%,#c65aff24,transparent 34%,#ffe46b20,transparent 56%);
+  animation:leaderboardRays 20s linear infinite
+}
+.ranked-leaderboard-panel{
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 0,rgba(137,232,255,.25),transparent 32%),
+    linear-gradient(155deg,rgba(22,36,100,.98),rgba(5,13,42,.99) 62%,rgba(43,12,82,.98))!important;
+  border-color:#fff7ae!important;
+  box-shadow:0 18px 0 #24105b,0 25px 0 #06091c,0 36px 80px #000c,0 0 0 4px #6deeff77,0 0 50px #a04dff88!important
+}
+.ranked-leaderboard-panel::before{
+  content:'';
+  position:absolute;
+  inset:9px;
+  border:2px solid rgba(255,244,157,.28);
+  border-radius:18px;
+  pointer-events:none
+}
+.ranked-leaderboard-panel::after{
+  content:'';
+  position:absolute;
+  left:-45%;
+  top:-80%;
+  width:34%;
+  height:270%;
+  z-index:-1;
+  background:linear-gradient(90deg,transparent,#ffffff28,transparent);
+  transform:rotate(17deg);
+  animation:leaderboardPanelSheen 5.8s ease-in-out infinite
+}
+.ranked-leaderboard-head h2{
+  color:#fff!important;
+  text-shadow:0 4px 0 #5d1f86,0 0 12px #fff,0 0 27px #66edff!important
+}
+#rankedLeaderboardSeason{
+  border-color:#fff5a4!important;
+  background:linear-gradient(145deg,#9b4fe3,#315dbd)!important;
+  box-shadow:0 5px 0 #371065,0 0 19px #7deeff77;
+  text-align:center;
+  line-height:1.5
+}
+.ranked-hall-banner{
+  position:relative;
+  margin:0 8px 20px;
+  padding:16px 18px;
+  border:3px solid #fff0a2;
+  border-radius:18px;
+  text-align:center;
+  overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.13),transparent 28%),
+    linear-gradient(100deg,#6722a9,#174d9d 48%,#9d621b);
+  box-shadow:0 7px 0 #31105c,0 0 27px #ffe67555,inset 0 1px 0 #fff7
+}
+.ranked-hall-banner::before{
+  content:'';
+  position:absolute;
+  inset:-100%;
+  background:conic-gradient(transparent,#fff6,transparent 16%,#68f0ff55,transparent 38%,#ffe66b55,transparent 60%);
+  animation:leaderboardRays 8s linear infinite
+}
+.ranked-hall-banner>*{position:relative;z-index:1;display:block}
+.ranked-hall-banner span{color:#bdeaff;font:7px 'Press Start 2P';letter-spacing:2px}
+.ranked-hall-banner b{margin:10px 0;color:#fff36e;font:clamp(14px,2.6vw,25px) 'Press Start 2P';text-shadow:0 3px 0 #813f17,0 0 15px #fff176}
+.ranked-hall-banner i{color:#fff;font:6px/1.6 'Press Start 2P';font-style:normal}
+
+/* Podio Top 3. */
+.ranked-leaderboard-podium{
+  display:grid;
+  grid-template-columns:1fr 1.15fr 1fr;
+  align-items:end;
+  gap:13px;
+  margin:0 10px 23px;
+  min-height:245px
+}
+.ranked-podium-card{
+  position:relative;
+  min-width:0;
+  padding:20px 12px 15px;
+  border:3px solid #d7eaff;
+  border-radius:20px 20px 11px 11px;
+  text-align:center;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .16s,filter .16s;
+  background:linear-gradient(155deg,#2b67aa,#0b2859 74%);
+  box-shadow:0 8px 0 #071d42,0 15px 27px #0008
+}
+.ranked-podium-card::before{
+  content:'';
+  position:absolute;
+  inset:-85%;
+  background:conic-gradient(transparent,#ffffff28,transparent 18%,#7cefff22,transparent 46%);
+  animation:leaderboardRays 9s linear infinite
+}
+.ranked-podium-card>*{position:relative;z-index:1}
+.ranked-podium-card:hover{transform:translateY(-7px) scale(1.035);filter:brightness(1.14)}
+.ranked-podium-card.place-1{
+  min-height:234px;
+  border-color:#fff19b;
+  background:linear-gradient(155deg,#a66b17,#45207a 62%,#171441);
+  box-shadow:0 11px 0 #6f420e,0 0 0 4px #ffe66c55,0 0 35px #ffe66c88,0 20px 35px #0009
+}
+.ranked-podium-card.place-2{min-height:198px}
+.ranked-podium-card.place-3{
+  min-height:176px;
+  border-color:#f0af79;
+  background:linear-gradient(155deg,#9a532e,#291d52 68%)
+}
+.ranked-podium-crown{
+  height:32px;
+  margin:-10px auto 5px;
+  color:#fff16b;
+  font:bold 29px/1 Arial;
+  text-shadow:0 4px 0 #845017,0 0 13px #ffe96d
+}
+.ranked-podium-avatar{
+  width:68px;
+  height:68px;
+  margin:0 auto 10px;
+  display:grid;
+  place-items:center;
+  border:4px solid #fff;
+  border-radius:50%;
+  background:linear-gradient(145deg,#75deff,#7046d5);
+  box-shadow:0 6px 0 #173b75,0 0 20px #79eaff88;
+  color:#fff;
+  font:10px 'Press Start 2P'
+}
+.ranked-podium-card.place-1 .ranked-podium-avatar{
+  width:82px;height:82px;
+  box-shadow:0 7px 0 #7b4813,0 0 30px #fff06d
+}
+.ranked-podium-position{color:#fff36e;font:10px 'Press Start 2P'}
+.ranked-podium-name{
+  display:block;
+  margin:10px 0 8px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#fff;
+  font:8px 'Press Start 2P'
+}
+.ranked-podium-rank{color:#aee8ff;font:6px/1.5 'Press Start 2P'}
+.ranked-podium-points{display:block;margin-top:8px;color:#ffe970;font:9px 'Press Start 2P'}
+
+/* Filas con prestigio real según rango. */
+.ranked-leaderboard-row{
+  isolation:isolate
+}
+.ranked-leaderboard-row::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:.2;
+  background:linear-gradient(110deg,transparent,#fff,transparent);
+  transform:translateX(-120%);
+  transition:transform .55s
+}
+.ranked-leaderboard-row:hover::before{transform:translateX(120%)}
+.ranked-leaderboard-row.is-self{
+  border-color:#72ff9f!important;
+  box-shadow:0 5px 0 #12613a,0 0 0 3px #66ff9566,0 0 24px #64ff9588!important
+}
+.ranked-leaderboard-row.rank-tone-diamond{border-color:#79e7ff}
+.ranked-leaderboard-row.rank-tone-elite{border-color:#c47bff}
+.ranked-leaderboard-row.rank-tone-master{border-color:#ff75c2}
+.ranked-leaderboard-row.rank-tone-legendary{
+  border-color:#ffe56c;
+  box-shadow:0 5px 0 #75420e,0 0 18px #ffcf4f55
+}
+.ranked-leaderboard-row.rank-tone-galactic{
+  border-color:#fff59a;
+  background:
+    radial-gradient(circle at 15% 20%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 30%,#74f4ff 0 2px,transparent 3px),
+    conic-gradient(from 220deg,#111249,#4b1687,#086b9e,#956d1e,#6e1b9b,#111249);
+  background-size:80px 80px,120px 120px,100% 100%;
+  box-shadow:0 5px 0 #19052f,0 0 0 2px #6ff3ff77,0 0 28px #a04dff88
+}
+.leaderboard-rank{
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+.leaderboard-rank-mini{
+  width:35px;
+  height:35px;
+  flex:0 0 35px;
+  filter:drop-shadow(0 4px 3px #0008)
+}
+.leaderboard-rank-mini svg{width:100%;height:100%}
+.leaderboard-rank-name{font:6px/1.45 'Press Start 2P'}
+
+/* Escenario de prestigio alrededor del emblema público. */
+.public-profile-rank-stage{
+  position:relative;
+  width:160px;
+  height:180px;
+  margin:auto;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+  overflow:visible
+}
+.public-profile-rank-badge{
+  position:relative;
+  z-index:5;
+  width:130px;
+  height:130px;
+  margin:0!important;
+  overflow:visible;
+  filter:drop-shadow(0 9px 7px #0008)
+}
+.public-profile-rank-badge svg{width:100%;height:100%}
+.public-profile-prestige-label{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  z-index:7;
+  width:max-content;
+  max-width:190px;
+  transform:translateX(-50%);
+  padding:7px 9px;
+  border:2px solid #d9efff;
+  border-radius:999px;
+  background:#142957;
+  color:#d6ecff;
+  font:6px 'Press Start 2P';
+  box-shadow:0 4px 0 #07183b;
+  text-align:center
+}
+.public-rank-orbit{
+  position:absolute;
+  inset:14px 2px 31px;
+  z-index:2;
+  border:1px solid transparent;
+  border-radius:50%;
+  opacity:0;
+  pointer-events:none
+}
+.public-rank-orbit::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:-5px;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 9px #fff
+}
+#publicProfileMenu[data-rank-tone="diamond"] .public-profile-rank-stage,
+#publicProfileMenu[data-rank-tone="elite"] .public-profile-rank-stage,
+#publicProfileMenu[data-rank-tone="master"] .public-profile-rank-stage,
+#publicProfileMenu[data-rank-tone="legendary"] .public-profile-rank-stage,
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-rank-stage{
+  filter:drop-shadow(0 0 17px var(--public-rank-glow,#67ddff))
+}
+#publicProfileMenu[data-rank-tone="diamond"]{--public-rank-glow:#6ceaff}
+#publicProfileMenu[data-rank-tone="elite"]{--public-rank-glow:#bd6aff}
+#publicProfileMenu[data-rank-tone="master"]{--public-rank-glow:#ff62bd}
+#publicProfileMenu[data-rank-tone="legendary"]{--public-rank-glow:#ffe36c}
+#publicProfileMenu[data-rank-tone="galactic"]{--public-rank-glow:#71f3ff}
+#publicProfileMenu[data-rank-tone="legendary"] .public-profile-rank-stage::before,
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-rank-stage::before{
+  content:'';
+  position:absolute;
+  inset:-16px -18px 12px;
+  z-index:0;
+  border-radius:50%;
+  background:conic-gradient(transparent,#fff6,transparent 15%,var(--public-rank-glow),transparent 35%,#ffe56b88,transparent 61%);
+  animation:publicRankSpin 5s linear infinite;
+  filter:blur(3px)
+}
+#publicProfileMenu[data-rank-tone="legendary"] .public-profile-prestige-label{
+  border-color:#fff19b;background:linear-gradient(#c4721d,#6a2589);color:#fff;
+  box-shadow:0 4px 0 #5c3310,0 0 18px #ffe16b
+}
+
+/* Galáctico Divino: galaxias y planetas orbitando. */
+#publicProfileMenu[data-rank-tone="galactic"]{
+  background:
+    radial-gradient(circle at 12% 18%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 15%,#75f5ff 0 2px,transparent 3px),
+    radial-gradient(circle at 68% 78%,#ffe989 0 1px,transparent 2px),
+    radial-gradient(circle at 24% 76%,#d998ff 0 2px,transparent 3px),
+    radial-gradient(ellipse at 50% 50%,#382095,#080c32 62%,#01030d)!important;
+  background-size:100px 100px,160px 160px,130px 130px,205px 205px,100% 100%!important;
+  animation:publicGalaxyDrift 15s linear infinite
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-panel{
+  border-color:#fff3a2;
+  background:
+    radial-gradient(circle at 50% 0,rgba(90,245,255,.25),transparent 30%),
+    linear-gradient(155deg,#2a1269,#09133f 60%,#4d126c)!important;
+  box-shadow:0 18px 0 #1b083c,0 25px 0 #030514,0 0 0 4px #6ff2ff,0 0 65px #a34eff,0 36px 80px #000d!important
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-banner{
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 18% 24%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 83% 30%,#64f3ff 0 2px,transparent 3px),
+    linear-gradient(110deg,rgba(76,26,155,.62),rgba(5,45,91,.62),rgba(117,43,126,.62));
+  background-size:85px 85px,120px 120px,100% 100%;
+  box-shadow:inset 0 0 0 2px #fff3a755,0 0 28px #6ef4ff44
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-main-copy h2{
+  color:#fff;
+  text-shadow:0 4px 0 #641a8a,0 0 10px #fff,0 0 25px #67f2ff
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-rank-stage{
+  width:200px;
+  height:205px
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-rank-badge{
+  width:145px;
+  height:145px;
+  animation:publicGalacticBadge 1.8s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 18px #64f3ff) drop-shadow(0 0 32px #ad4eff)
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-rank-orbit{
+  opacity:1;
+  border-color:#89efff66;
+  box-shadow:inset 0 0 10px #a94dff55,0 0 12px #64efff44
+}
+#publicProfileMenu[data-rank-tone="galactic"] .orbit-a{
+  inset:6px -3px 32px;
+  animation:publicOrbitA 3.8s linear infinite
+}
+#publicProfileMenu[data-rank-tone="galactic"] .orbit-a::before{
+  width:15px;height:15px;background:radial-gradient(circle at 35% 30%,#fff,#63efff 32%,#3151cf 70%);
+  box-shadow:0 0 11px #fff,0 0 24px #64edff
+}
+#publicProfileMenu[data-rank-tone="galactic"] .orbit-b{
+  inset:23px 6px 46px;
+  transform:rotate(57deg);
+  border-color:#ffe66b55;
+  animation:publicOrbitB 5.2s linear infinite reverse
+}
+#publicProfileMenu[data-rank-tone="galactic"] .orbit-b::before{
+  width:11px;height:11px;background:radial-gradient(circle at 35% 30%,#fff,#ffe76b 42%,#c45d18 75%);
+  box-shadow:0 0 12px #ffe77b
+}
+#publicProfileMenu[data-rank-tone="galactic"] .orbit-c{
+  inset:36px 17px 58px;
+  transform:rotate(-32deg);
+  border-color:#d68cff55;
+  animation:publicOrbitC 2.9s linear infinite
+}
+#publicProfileMenu[data-rank-tone="galactic"] .orbit-c::before{
+  width:9px;height:9px;background:#e3a2ff;box-shadow:0 0 12px #fff,0 0 22px #c659ff
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-rank-stage::after{
+  content:'';
+  position:absolute;
+  inset:-30px -38px 4px;
+  z-index:1;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 18% 30%,#fff 0 2px,transparent 3px),
+    radial-gradient(circle at 83% 25%,#7df5ff 0 2px,transparent 3px),
+    radial-gradient(circle at 76% 80%,#ffe66e 0 2px,transparent 3px),
+    radial-gradient(circle at 25% 76%,#d68cff 0 2px,transparent 3px),
+    radial-gradient(ellipse at 50% 50%,transparent 36%,#7137c737 52%,transparent 69%);
+  animation:publicGalaxyHalo 4.2s ease-in-out infinite alternate;
+  pointer-events:none
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-prestige-label{
+  bottom:-3px;
+  border-color:#fff5a4;
+  background:linear-gradient(100deg,#6d24c4,#087cb2,#ad721d);
+  color:#fff;
+  box-shadow:0 4px 0 #26064c,0 0 15px #fff,0 0 28px #68f4ff;
+  text-shadow:0 0 8px #fff
+}
+#publicProfileMenu[data-rank-tone="galactic"] .public-profile-grid article{
+  border-color:#9beeff;
+  background:linear-gradient(145deg,#421a83,#0b3064);
+  box-shadow:0 6px 0 #160531,0 0 18px #71f2ff44
+}
+@media(max-width:780px){
+  #home .home-actions{grid-template-areas:'local online' 'battle ranked' 'top top' 'emotes emotes'!important}
+  #home .ranked-top-home-card{margin:0 10px!important;min-height:60px}
+  .ranked-leaderboard-podium{grid-template-columns:1fr 1.1fr 1fr;gap:7px;min-height:210px}
+  .ranked-podium-card{padding:16px 7px 12px}.ranked-podium-card.place-1{min-height:205px}.ranked-podium-card.place-2{min-height:175px}.ranked-podium-card.place-3{min-height:158px}
+  .ranked-podium-avatar{width:53px;height:53px}.ranked-podium-card.place-1 .ranked-podium-avatar{width:64px;height:64px}
+  .public-profile-banner{grid-template-columns:120px 1fr!important}
+  .public-profile-rank-stage{grid-column:1/-1!important;width:160px!important;height:175px!important;display:grid!important}
+  .public-profile-rank-badge{display:block!important}
+}
+@media(max-width:520px){
+  #home .home-actions{grid-template-areas:'local' 'online' 'battle' 'ranked' 'top' 'emotes'!important}
+  #home .ranked-top-home-card{margin:0!important;padding-right:45px!important}
+  #home .ranked-top-home-card .mode-copy small{display:none}
+  .ranked-leaderboard-podium{grid-template-columns:1fr;align-items:stretch}
+  .ranked-podium-card,.ranked-podium-card.place-1,.ranked-podium-card.place-2,.ranked-podium-card.place-3{min-height:0}
+  .ranked-podium-card.place-1{order:-1}
+}
+@keyframes homeTopAura{to{transform:rotate(360deg)}}
+@keyframes leaderboardUniverse{to{background-position:110px 110px,-170px 170px,135px -135px,-205px 205px,0 0}}
+@keyframes leaderboardRays{to{transform:rotate(360deg)}}
+@keyframes leaderboardPanelSheen{0%,62%{left:-45%}100%{left:145%}}
+@keyframes publicRankSpin{to{transform:rotate(360deg)}}
+@keyframes publicGalaxyDrift{to{background-position:100px 100px,-160px 160px,130px -130px,-205px 205px,0 0}}
+@keyframes publicGalacticBadge{to{transform:translateY(-5px) scale(1.045)}}
+@keyframes publicOrbitA{to{transform:rotate(360deg)}}
+@keyframes publicOrbitB{to{transform:rotate(417deg)}}
+@keyframes publicOrbitC{to{transform:rotate(328deg)}}
+@keyframes publicGalaxyHalo{to{transform:scale(1.08) rotate(8deg);filter:brightness(1.25)}}
+</style>
 
 </body>
 </html>
