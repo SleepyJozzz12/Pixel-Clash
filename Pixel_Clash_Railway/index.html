@@ -1667,7 +1667,7 @@ button,.primary,.fighter-card,.mode-card,.map-card,.skin-arrow,.pc-back-arrow,.o
         <span class="ranked-top-home-icon" aria-hidden="true"><i>1</i></span>
         <span class="mode-copy">
           <b>¿QUIÉNES SON LOS TOP?</b>
-          <small>CLASIFICACIÓN · PRESTIGIO · PERFILES</small>
+          <small>CLASIFICACIÓN</small>
         </span>
         <span class="ranked-top-home-arrow">›</span>
       </button>
@@ -16812,6 +16812,132 @@ window.rankedOpponentProfile=pickedRankedProfile||null;let t=Math.floor(Math.ran
 @keyframes publicOrbitB{to{transform:rotate(417deg)}}
 @keyframes publicOrbitC{to{transform:rotate(328deg)}}
 @keyframes publicGalaxyHalo{to{transform:scale(1.08) rotate(8deg);filter:brightness(1.25)}}
+</style>
+
+
+<style id="ranked-top-compact-mouse-fix">
+/* BOTÓN TOP: MÁS COMPACTO, LIMPIO Y DISCRETO. */
+#home .ranked-top-home-card{
+  width:min(510px,calc(100% - 120px))!important;
+  min-height:52px!important;
+  justify-self:center!important;
+  margin:3px auto 1px!important;
+  padding:8px 48px 8px 13px!important;
+  border-width:3px!important;
+  border-radius:14px!important;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.13),transparent 30%),
+    linear-gradient(100deg,#241550 0%,#493087 48%,#22577c 100%)!important;
+  box-shadow:
+    4px 5px 0 #111,
+    0 0 13px rgba(113,221,255,.26)!important;
+}
+#home .ranked-top-home-card::before{
+  inset:-145%!important;
+  opacity:.52!important;
+  animation-duration:13s!important;
+}
+#home .ranked-top-home-card::after{
+  display:none!important;
+}
+#home .ranked-top-home-card:hover{
+  transform:translateY(-3px) scale(1.01)!important;
+  filter:brightness(1.09)!important;
+  box-shadow:
+    4px 7px 0 #111,
+    0 0 20px rgba(129,231,255,.48)!important;
+}
+.ranked-top-home-icon{
+  flex-basis:35px!important;
+  width:35px!important;
+  height:35px!important;
+  margin-right:11px!important;
+  filter:drop-shadow(0 3px 0 #111) drop-shadow(0 0 6px #ffe66b)!important;
+}
+.ranked-top-home-icon i{
+  font-size:10px!important;
+}
+#home .ranked-top-home-card .mode-copy{
+  min-width:0;
+}
+#home .ranked-top-home-card .mode-copy b{
+  font-size:clamp(8px,1.05vw,11px)!important;
+  line-height:1.35!important;
+  text-shadow:0 2px 0 #301050,0 0 8px rgba(169,242,255,.55)!important;
+}
+#home .ranked-top-home-card .mode-copy small{
+  margin-top:4px!important;
+  color:#bcd9ea!important;
+  font-size:5px!important;
+  letter-spacing:.5px!important;
+}
+.ranked-top-home-arrow{
+  right:16px!important;
+  font-size:25px!important;
+  color:#e8f5ff!important;
+  text-shadow:0 2px 0 #172d46!important;
+}
+
+/* ARREGLO DEL CURSOR PERSONALIZADO EN TOP Y PERFILES. */
+@media (pointer:fine) and (hover:hover){
+  #glove{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    z-index:300000!important;
+    pointer-events:none!important;
+  }
+  #rankedLeaderboardMenu,
+  #publicProfileMenu,
+  #rankedLeaderboardMenu *,
+  #publicProfileMenu *{
+    cursor:none!important;
+  }
+}
+
+/* Las capas decorativas nunca bloquean ni esconden el mouse. */
+#rankedLeaderboardMenu::before,
+.ranked-leaderboard-panel::before,
+.ranked-leaderboard-panel::after,
+.ranked-hall-banner::before,
+.ranked-podium-card::before,
+.ranked-leaderboard-row::before,
+#publicProfileMenu::before,
+.public-profile-panel::before,
+.public-profile-panel::after,
+.public-profile-rank-stage::before,
+.public-profile-rank-stage::after,
+.public-rank-orbit{
+  pointer-events:none!important;
+}
+
+/* Elementos interactivos siguen recibiendo clics. */
+#rankedOpenLeaderboard,
+#rankedLeaderboardBack,
+#publicProfileBack,
+.ranked-leaderboard-tabs button,
+.ranked-leaderboard-row,
+.ranked-podium-card{
+  pointer-events:auto!important;
+}
+
+@media(max-width:780px){
+  #home .ranked-top-home-card{
+    width:min(460px,calc(100% - 52px))!important;
+    min-height:50px!important;
+    margin:3px auto!important;
+  }
+}
+@media(max-width:520px){
+  #home .ranked-top-home-card{
+    width:100%!important;
+    min-height:54px!important;
+    padding:8px 43px 8px 12px!important;
+  }
+  #home .ranked-top-home-card .mode-copy small{
+    display:block!important;
+  }
+}
 </style>
 
 </body>
